@@ -12,7 +12,7 @@
     "description": "A Marketing Mix Modelling solution giving clients full visibility and control over media spend allocation across channels, feeding directly into budget strategy decisions. Models were fit with MCMC and validated through R-hat convergence diagnostics across media channel coefficients, adstock and saturation parameters.",
     "tech": ["Python", "Bayesian Inference", "MCMC", "Statistical Modelling", "BigQuery", "SQL"],
     "org": "Brainlabs Digital",
-    "period": "2025 – Present",
+    "period": "Jul 2025 – Feb 2026",
     "featured": true
   },
   {
