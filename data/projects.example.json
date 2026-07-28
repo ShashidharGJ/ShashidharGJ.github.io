@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Name of the project",
+    "description": "One or two sentences on what it does and the outcome it produced.",
+    "tech": ["Python", "LangChain", "BigQuery"],
+    "image": "assets/img/my-project.png",
+    "repo": "https://github.com/ShashidharJGowda/my-project",
+    "demo": "https://my-project-demo.example.com",
+    "featured": true
+  },
+  {
+    "title": "A project with no screenshot or demo",
+    "description": "Only title and description are required. Leave out any field you do not have and the card adapts.",
+    "tech": ["SQL", "FastAPI"],
+    "repo": "https://github.com/ShashidharJGowda/another-project"
+  }
+]
