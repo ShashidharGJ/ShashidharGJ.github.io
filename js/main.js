@@ -82,7 +82,7 @@
   /* =========================================================
      PROJECTS — rendered from data/projects.json
      Add a project by appending an object to that file. Fields:
-       title*, description*, tech[], image, repo, demo, featured
+       title*, description*, tech[], org, period, image, repo, demo, featured
      ========================================================= */
   const grid = document.getElementById('projects-grid');
 
@@ -108,19 +108,23 @@
       : '';
     const badge = p.featured ? '<span class="project__badge">Featured</span>' : '';
 
+    // Optional context line: "Brainlabs Digital · 2025 – Present"
+    const meta = [p.org, p.period].filter(Boolean).map(esc).join('<span class="project__sep">·</span>');
+
     const links = [
       p.repo && `<a href="${esc(p.repo)}" target="_blank" rel="noopener">${linkIcons.repo} Code</a>`,
       p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${linkIcons.demo} Live demo</a>`
     ].filter(Boolean).join('');
 
     return `
-      <article class="project reveal${p.featured ? ' project--featured' : ''}">
+      <article class="project reveal${p.featured ? ' project--featured' : ''}${p.image ? '' : ' project--flat'}">
         ${thumb}
         <div class="project__body">
           <div class="project__top">
             <h3 class="project__title">${esc(p.title)}</h3>
             ${badge}
           </div>
+          ${meta ? `<p class="project__meta">${meta}</p>` : ''}
           <p class="project__desc">${esc(p.description)}</p>
           ${tech ? `<ul class="tags">${tech}</ul>` : ''}
           ${links ? `<div class="project__links">${links}</div>` : ''}

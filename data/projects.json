@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "title": "Agentic SEO Optimisation Pipeline",
+    "description": "An agentic AI pipeline that automates end-to-end SEO organic optimisation, compressing what took the SEO team years of manual effort into months of fully automated analysis. Built on multi-agent workflows with LLM orchestration to handle real-world SEO problem-solving at scale.",
+    "tech": ["Python", "Agentic AI", "LLM Orchestration", "Multi-Agent Workflows", "GCP", "Cloud Run", "Docker"],
+    "org": "Brainlabs Digital",
+    "period": "2025 – Present",
+    "featured": true
+  },
+  {
+    "title": "Bayesian Marketing Mix Modelling",
+    "description": "A Marketing Mix Modelling solution giving clients full visibility and control over media spend allocation across channels, feeding directly into budget strategy decisions. Models were fit with MCMC and validated through R-hat convergence diagnostics across media channel coefficients, adstock and saturation parameters.",
+    "tech": ["Python", "Bayesian Inference", "MCMC", "Statistical Modelling", "BigQuery", "SQL"],
+    "org": "Brainlabs Digital",
+    "period": "2025 – Present",
+    "featured": true
+  },
+  {
+    "title": "Agentic Reporting Chatbot",
+    "description": "A LangChain-based agentic chatbot that generates client reports automatically, cutting manual reporting effort through context-aware, structured LLM outputs. My first project on joining, and the foundation for the agentic work that followed.",
+    "tech": ["Python", "LangChain", "LLM Engineering", "Prompt Engineering", "Conversational AI", "FastAPI"],
+    "org": "Brainlabs Digital",
+    "period": "2025"
+  }
+]

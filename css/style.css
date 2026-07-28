@@ -492,6 +492,16 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .project--featured { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 
+/* Cards with no screenshot get an accent bar so they still read as a card. */
+.project--flat { position: relative; }
+.project--flat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #a855f7 55%, transparent);
+}
+
 .project__thumb {
   aspect-ratio: 16 / 9;
   background: var(--surface-hi);
@@ -521,6 +531,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   text-transform: uppercase;
   letter-spacing: .05em;
 }
+.project__meta {
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--text-faint);
+  margin-bottom: .8rem;
+}
+.project__sep { margin-inline: .45rem; opacity: .6; }
+
 .project__desc {
   font-size: .9rem;
   color: var(--text-dim);

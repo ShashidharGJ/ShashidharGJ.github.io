@@ -38,6 +38,8 @@ are required, everything else is optional and the card adapts to what is present
     "title": "Agentic SEO Analyser",
     "description": "Multi-agent LangChain pipeline that audits a site and drafts optimisation actions.",
     "tech": ["Python", "LangChain", "FastAPI", "BigQuery"],
+    "org": "Personal project",
+    "period": "2026",
     "image": "assets/img/seo-analyser.png",
     "repo": "https://github.com/ShashidharJGowda/agentic-seo",
     "demo": "https://agentic-seo.example.com",
@@ -51,10 +53,15 @@ are required, everything else is optional and the card adapts to what is present
 | `title` | yes | Card heading |
 | `description` | yes | One or two sentences |
 | `tech` | no | Array of strings, rendered as tags |
-| `image` | no | Path to a screenshot in `assets/img/`. 16:9 crops look best |
+| `org` | no | Where it was built, shown in a small meta line |
+| `period` | no | Dates, shown next to `org` |
+| `image` | no | Path to a screenshot in `assets/img/`. 16:9 crops look best. Cards without one get an accent bar |
 | `repo` | no | Adds a "Code" link |
 | `demo` | no | Adds a "Live demo" link |
 | `featured` | no | `true` sorts the card first and adds a highlighted border |
+
+Work projects that are proprietary simply omit `repo` and `demo`, and the card renders
+without any links.
 
 Projects marked `featured` are shown first. Everything else keeps the order in the file.
 While the array is empty, the section shows a tidy "coming soon" state rather than a gap.
