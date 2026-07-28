@@ -6,8 +6,8 @@
 <title>Shashidhar G J — Data Scientist | AI/ML & Agentic AI Engineer</title>
 <meta name="description" content="Shashidhar G J is a Data Scientist and AI/ML Engineer in Bangalore building agentic AI systems, LLM-powered automation, and production ML pipelines on GCP.">
 <meta name="author" content="Shashidhar G J">
+<meta name="theme-color" content="#08080c">
 
-<!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shashidhar G J — Data Scientist | AI/ML & Agentic AI Engineer">
 <meta property="og:description" content="Building agentic AI systems, LLM-powered automation, and production ML pipelines on GCP.">
@@ -17,12 +17,21 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Ambient layers -->
+<div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+  <span class="aurora__blob aurora__blob--1"></span>
+  <span class="aurora__blob aurora__blob--2"></span>
+  <span class="aurora__blob aurora__blob--3"></span>
+</div>
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -32,6 +41,7 @@
     </a>
 
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
+      <span class="nav__pill" id="nav-pill" aria-hidden="true"></span>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -56,33 +66,38 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <p class="hero__eyebrow reveal">
-      <span class="dot"></span> Available for interesting problems
+  <div class="hero__spot" id="hero-spot" aria-hidden="true"></div>
+
+  <div class="container hero__inner" id="hero-inner">
+    <p class="hero__eyebrow" data-anim="fade-up">
+      <span class="dot"></span> Data Scientist at Brainlabs Digital
     </p>
 
-    <h1 class="hero__name reveal">Shashidhar G J</h1>
+    <h1 class="hero__name" data-split>Shashidhar G J</h1>
 
-    <p class="hero__role reveal">
-      Data Scientist <span class="sep">/</span> AI&nbsp;&amp;&nbsp;ML <span class="sep">/</span> Agentic AI Engineer
+    <p class="hero__role" data-anim="fade-up" data-delay="180">
+      <span>Agentic AI</span><i>/</i><span>LLM Engineering</span><i>/</i><span>Machine Learning</span>
     </p>
 
-    <p class="hero__pitch reveal">
-      I build agentic AI systems and LLM-powered automation that ship to production.
-      Currently leading <strong>Halcyon</strong> at Brainlabs Digital, an agentic pipeline that
-      compresses years of manual SEO work into months of automated analysis.
+    <p class="hero__pitch" data-anim="fade-up" data-delay="260">
+      I build agentic AI systems and LLM-powered automation that reach production.
+      Right now I am architecting multi-agent pipelines that compress years of manual
+      SEO analysis into months, and Bayesian models that decide where millions in media
+      spend should go.
     </p>
 
-    <div class="hero__cta reveal">
-      <a href="#projects" class="btn btn--primary">View Projects</a>
-      <a href="assets/Shashidhar_GJ_Resume.pdf" class="btn btn--ghost" download>
+    <div class="hero__cta" data-anim="fade-up" data-delay="340">
+      <a href="#projects" class="btn btn--primary" data-magnetic>
+        View Projects
+        <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="assets/Shashidhar_GJ_Resume.pdf" class="btn btn--ghost" download data-magnetic>
         <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
         Résumé
       </a>
     </div>
 
-    <ul class="hero__meta reveal">
+    <ul class="hero__meta" data-anim="fade-up" data-delay="420">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         Bangalore, India
@@ -92,61 +107,87 @@
         <a href="mailto:shashidhar1817@gmail.com">shashidhar1817@gmail.com</a>
       </li>
       <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 10v7M8 7.2v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.6a2.6 2.6 0 0 1 5.2 0V17"/></svg>
         <a href="https://linkedin.com/in/shashidhar-g-j" target="_blank" rel="noopener">LinkedIn</a>
       </li>
       <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.6-.5-5 1.8a12.3 12.3 0 0 0-6 0C4 .6 2.4 1.1 2.4 1.1a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 1 8.4c0 5 3 6.3 6 6.6a3.4 3.4 0 0 0-1 2.6V21" transform="translate(2 1.5)"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4.1a3.2 3.2 0 0 0-.9-2.5c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.5-.5-4.8 1.8a12 12 0 0 0-6 0C4.5 1.4 3 1.9 3 1.9a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 1.5 8.9c0 5 3 6.2 6 6.5a3.2 3.2 0 0 0-.9 2.5V22M6.6 17.7c-3.8 1.4-3.8-2.4-5.6-2.9"/></svg>
         <a href="https://github.com/ShashidharJGowda" target="_blank" rel="noopener">GitHub</a>
       </li>
     </ul>
   </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-line"></span>
+    <span class="hero__scroll-text">Scroll</span>
+  </div>
 </section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      <span>Python</span><i>◆</i><span>Agentic AI</span><i>◆</i><span>LangChain</span><i>◆</i>
+      <span>LLM Engineering</span><i>◆</i><span>BigQuery</span><i>◆</i><span>Bayesian Inference</span><i>◆</i>
+      <span>FastAPI</span><i>◆</i><span>GCP</span><i>◆</i><span>Docker</span><i>◆</i><span>MCMC</span><i>◆</i>
+      <span>SQL</span><i>◆</i><span>Cloud Run</span><i>◆</i>
+    </div>
+    <div class="marquee__group">
+      <span>Python</span><i>◆</i><span>Agentic AI</span><i>◆</i><span>LangChain</span><i>◆</i>
+      <span>LLM Engineering</span><i>◆</i><span>BigQuery</span><i>◆</i><span>Bayesian Inference</span><i>◆</i>
+      <span>FastAPI</span><i>◆</i><span>GCP</span><i>◆</i><span>Docker</span><i>◆</i><span>MCMC</span><i>◆</i>
+      <span>SQL</span><i>◆</i><span>Cloud Run</span><i>◆</i>
+    </div>
+  </div>
+</div>
 
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="container">
-    <div class="section__head reveal">
+    <header class="section__head" data-anim="fade-up">
       <span class="section__num">01</span>
-      <h2 class="section__title">About</h2>
-    </div>
+      <h2 class="section__title" data-split>About</h2>
+    </header>
 
     <div class="about">
-      <div class="about__text reveal">
-        <p>
-          I am a Data Scientist and AI/ML Engineer with around two years of experience
-          designing and shipping agentic AI systems, LLM-powered automation, and production
-          ML pipelines on Google Cloud.
+      <div class="about__text">
+        <p class="about__lead" data-anim="fade-up">
+          I turn research-grade modelling into systems that other people can actually rely on.
         </p>
-        <p>
-          My work has spanned building agentic workflows with LangChain, developing
-          conversational AI for automated report generation, and delivering Bayesian
-          Marketing Mix Models that directly inform how clients allocate media budget.
+        <p data-anim="fade-up" data-delay="80">
+          I am a Data Scientist and AI/ML Engineer with around two years of experience designing
+          and shipping agentic AI systems, LLM-powered automation and production ML pipelines
+          on Google Cloud.
         </p>
-        <p>
-          I am comfortable across the stack, from Python, SQL and FastAPI through to
-          BigQuery and containerised deployment, and I care most about GenAI and agentic
-          systems that solve real business problems at scale.
+        <p data-anim="fade-up" data-delay="140">
+          My work has spanned agentic workflows built with LangChain, conversational AI for
+          automated report generation, and Bayesian Marketing Mix Models that directly inform
+          how clients allocate media budget.
+        </p>
+        <p data-anim="fade-up" data-delay="200">
+          I am comfortable across the stack, from Python, SQL and FastAPI through to BigQuery
+          and containerised deployment, and I care most about GenAI and agentic systems that
+          solve real business problems at scale.
         </p>
       </div>
 
-      <div class="about__stats reveal">
-        <div class="stat">
-          <span class="stat__num">~2</span>
-          <span class="stat__label">Years building ML &amp; GenAI</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num">Multi-agent</span>
-          <span class="stat__label">LLM orchestration in production</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num">GCP</span>
-          <span class="stat__label">BigQuery, Cloud Run, CI/CD</span>
-        </div>
-        <div class="stat">
-          <span class="stat__num">Bayesian</span>
-          <span class="stat__label">MMM with MCMC diagnostics</span>
-        </div>
+      <div class="bento">
+        <article class="bento__tile bento__tile--wide" data-tilt data-anim="fade-up" data-delay="120">
+          <span class="bento__num"><span data-count="2">0</span><em>+</em></span>
+          <span class="bento__label">Years shipping ML and GenAI to production</span>
+        </article>
+        <article class="bento__tile" data-tilt data-anim="fade-up" data-delay="180">
+          <span class="bento__num bento__num--sm">Multi&#8209;agent</span>
+          <span class="bento__label">LLM orchestration, live</span>
+        </article>
+        <article class="bento__tile" data-tilt data-anim="fade-up" data-delay="240">
+          <span class="bento__num bento__num--sm">Bayesian</span>
+          <span class="bento__label">MMM with MCMC diagnostics</span>
+        </article>
+        <article class="bento__tile bento__tile--wide" data-tilt data-anim="fade-up" data-delay="300">
+          <span class="bento__num bento__num--sm">GCP native</span>
+          <span class="bento__label">BigQuery, Cloud Run, GitHub Actions CI/CD</span>
+        </article>
       </div>
     </div>
   </div>
@@ -155,13 +196,14 @@
 <!-- ============ SKILLS ============ -->
 <section class="section section--alt" id="skills">
   <div class="container">
-    <div class="section__head reveal">
+    <header class="section__head" data-anim="fade-up">
       <span class="section__num">02</span>
-      <h2 class="section__title">Skills</h2>
-    </div>
+      <h2 class="section__title" data-split>Skills</h2>
+    </header>
 
     <div class="skills">
-      <article class="skill-card reveal">
+      <article class="skill-card" data-spotlight data-anim="fade-up">
+        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
         <h3>Languages &amp; ML</h3>
         <ul class="tags">
           <li>Python</li><li>SQL</li><li>Machine Learning</li>
@@ -170,7 +212,8 @@
         </ul>
       </article>
 
-      <article class="skill-card reveal">
+      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="80">
+        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.4 10 10.4M17.4 7.4 14 10.4M6.6 16.6 10 13.6M17.4 16.6 14 13.6"/></svg></div>
         <h3>AI &amp; Agentic Frameworks</h3>
         <ul class="tags">
           <li>Agentic AI</li><li>LangChain</li><li>LLM Engineering</li>
@@ -179,7 +222,8 @@
         </ul>
       </article>
 
-      <article class="skill-card reveal">
+      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="160">
+        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .3-9 6 6 0 0 0-11.6 1.4A3.8 3.8 0 0 0 7 19z"/></svg></div>
         <h3>Cloud &amp; DevOps</h3>
         <ul class="tags">
           <li>Google Cloud Platform</li><li>BigQuery</li><li>Cloud Run</li>
@@ -187,7 +231,8 @@
         </ul>
       </article>
 
-      <article class="skill-card reveal">
+      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="240">
+        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5v.1M7 16.5v.1"/></svg></div>
         <h3>Backend &amp; Tools</h3>
         <ul class="tags">
           <li>FastAPI</li><li>Django</li><li>REST APIs</li>
@@ -201,22 +246,24 @@
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience">
   <div class="container">
-    <div class="section__head reveal">
+    <header class="section__head" data-anim="fade-up">
       <span class="section__num">03</span>
-      <h2 class="section__title">Experience</h2>
-    </div>
+      <h2 class="section__title" data-split>Experience</h2>
+    </header>
 
-    <ol class="timeline">
-      <li class="timeline__item reveal">
-        <div class="timeline__marker" aria-hidden="true"></div>
-        <div class="timeline__body">
+    <div class="timeline">
+      <span class="timeline__rail" aria-hidden="true"><span class="timeline__rail-fill" id="rail-fill"></span></span>
+
+      <ol class="timeline__list">
+      <li class="timeline__item" data-anim="fade-up">
+        <span class="timeline__marker" aria-hidden="true"></span>
+        <div class="timeline__body" data-spotlight>
           <span class="timeline__date">Feb 2026 &ndash; Present</span>
           <h3 class="timeline__role">Senior Associate, Data Scientist</h3>
           <p class="timeline__org">Brainlabs Digital</p>
           <ul class="timeline__points">
-            <li>Leading the <strong>Halcyon</strong> project: built an agentic AI pipeline that automates
-                end-to-end SEO organic optimisation, compressing years of manual SEO team effort
-                into months of fully automated analysis.</li>
+            <li>Leading an agentic AI pipeline that automates end-to-end SEO organic optimisation,
+                compressing years of manual SEO team effort into months of fully automated analysis.</li>
             <li>Architecting multi-agent workflows using LLM orchestration to handle real-world SEO
                 problem-solving at scale, enabling faster go-to-market for client campaigns.</li>
             <li>Collaborating cross-functionally with SEO, data engineering and product teams to ship
@@ -225,9 +272,9 @@
         </div>
       </li>
 
-      <li class="timeline__item reveal">
-        <div class="timeline__marker" aria-hidden="true"></div>
-        <div class="timeline__body">
+      <li class="timeline__item" data-anim="fade-up">
+        <span class="timeline__marker" aria-hidden="true"></span>
+        <div class="timeline__body" data-spotlight>
           <span class="timeline__date">Feb 2025 &ndash; Feb 2026</span>
           <h3 class="timeline__role">Associate, Data Scientist</h3>
           <p class="timeline__org">Brainlabs Digital</p>
@@ -245,9 +292,9 @@
         </div>
       </li>
 
-      <li class="timeline__item reveal">
-        <div class="timeline__marker" aria-hidden="true"></div>
-        <div class="timeline__body">
+      <li class="timeline__item" data-anim="fade-up">
+        <span class="timeline__marker" aria-hidden="true"></span>
+        <div class="timeline__body" data-spotlight>
           <span class="timeline__date">Aug 2024 &ndash; Oct 2024</span>
           <h3 class="timeline__role">Data Science Intern</h3>
           <p class="timeline__org">SlashMark</p>
@@ -259,39 +306,40 @@
           </ul>
         </div>
       </li>
-    </ol>
+      </ol>
+    </div>
   </div>
 </section>
 
 <!-- ============ PROJECTS ============ -->
 <section class="section section--alt" id="projects">
   <div class="container">
-    <div class="section__head reveal">
+    <header class="section__head" data-anim="fade-up">
       <span class="section__num">04</span>
-      <h2 class="section__title">Projects</h2>
-    </div>
+      <h2 class="section__title" data-split>Projects</h2>
+    </header>
 
-    <!-- Cards are rendered from data/projects.json by js/main.js -->
+    <!-- Rendered from data/projects.json by js/main.js -->
     <div class="projects" id="projects-grid" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ============ EDUCATION & CERTS ============ -->
+<!-- ============ EDUCATION ============ -->
 <section class="section" id="education">
   <div class="container">
-    <div class="section__head reveal">
+    <header class="section__head" data-anim="fade-up">
       <span class="section__num">05</span>
-      <h2 class="section__title">Education &amp; Certifications</h2>
-    </div>
+      <h2 class="section__title" data-split>Education &amp; Certifications</h2>
+    </header>
 
     <div class="edu">
-      <article class="edu-card reveal">
+      <article class="edu-card" data-spotlight data-anim="fade-up">
         <span class="edu-card__date">Graduated Oct 2024</span>
-        <h3>B.E. in Artificial Intelligence &amp; Machine Learning</h3>
+        <h3>B.E. Artificial Intelligence &amp; Machine Learning</h3>
         <p class="edu-card__org">Dayananda Sagar University, Bangalore</p>
       </article>
 
-      <article class="edu-card reveal">
+      <article class="edu-card" data-spotlight data-anim="fade-up" data-delay="100">
         <span class="edu-card__date">Certifications</span>
         <h3>AI Engineering</h3>
         <p class="edu-card__org">IBM, via Coursera</p>
@@ -306,21 +354,20 @@
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="container contact__inner">
-    <div class="section__head reveal" style="justify-content:center">
-      <span class="section__num">06</span>
-      <h2 class="section__title">Get in touch</h2>
-    </div>
+    <span class="section__num" data-anim="fade-up">06</span>
+    <h2 class="contact__title" data-split>Let's build something</h2>
 
-    <p class="contact__copy reveal">
+    <p class="contact__copy" data-anim="fade-up" data-delay="120">
       I am always happy to talk about agentic AI, LLM engineering or anything data science.
       The fastest way to reach me is email.
     </p>
 
-    <a href="mailto:shashidhar1817@gmail.com" class="btn btn--primary btn--lg reveal">
+    <a href="mailto:shashidhar1817@gmail.com" class="btn btn--primary btn--lg" data-magnetic data-anim="fade-up" data-delay="200">
       shashidhar1817@gmail.com
+      <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <div class="contact__socials reveal">
+    <div class="contact__socials" data-anim="fade-up" data-delay="280">
       <a href="https://linkedin.com/in/shashidhar-g-j" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/ShashidharJGowda" target="_blank" rel="noopener">GitHub</a>
       <a href="assets/Shashidhar_GJ_Resume.pdf" download>Résumé</a>
@@ -333,7 +380,7 @@
 <footer class="footer">
   <div class="container footer__inner">
     <p>&copy; <span id="year"></span> Shashidhar G J</p>
-    <p>Built with plain HTML, CSS and JavaScript. Hosted on GitHub Pages.</p>
+    <p>Bangalore, India</p>
   </div>
 </footer>
 
