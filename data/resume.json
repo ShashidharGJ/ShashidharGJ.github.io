@@ -1,0 +1,127 @@
+{
+  "experience": [
+    {
+      "company": "Brainlabs Digital",
+      "location": "Bangalore",
+      "period": "Feb 2025 – Present",
+      "roles": [
+        {
+          "title": "Senior Specialist, Data Scientist",
+          "period": "Sep 2026 – Present",
+          "current": true,
+          "bullets": [
+            "Built and launched an automated website audit platform that cuts technical audits from a month or more to a few hours. It runs a 207-check, 15-section checklist (analytics configuration, Search Console, Core Web Vitals, structured data, AI-search readiness) and flags checks that need human review.",
+            "Designed it as a plugin-style check registry on Cloud Run, one runner per check ID, so each new audit section ships without touching the core. Each check is wired to its data source: GA4 Admin and Data APIs, PageSpeed and CrUX APIs, headless Playwright crawls, and third-party crawl and backlink data.",
+            "Kept verdicts deterministic: pass or fail comes from real configuration and crawl data, and a Gemini layer (LangChain) only writes findings and fixes, falling back to templated text if the model is unavailable. Results are written to BigQuery and served to the frontend.",
+            "Own SEO Suite V2 and the Halcyon pipeline in production across 10+ client accounts. Trained the 40-person SEO team on the tools and turn their bug and quality reports into fixes in keyword generation and data integrations."
+          ]
+        },
+        {
+          "title": "Senior Associate, Data Scientist",
+          "period": "Feb 2026 – Aug 2026",
+          "bullets": [
+            "Led Halcyon, a multi-stage LLM pipeline that builds a URL-level keyword map for large websites, used for 10+ retail and consumer-tech clients. For a 400k-page site, an LLM generates ~12M candidate keywords from page titles and headings, cut to ~1M with real search demand via the Google Keyword Planner API.",
+            "Added an idea-generation pass to catch missed terms and matched each new keyword to its closest page with a FAISS embedding index, delivering the full map in ~10 days end to end.",
+            "Ran every pipeline change on a test set first and reviewed the outputs with the SEO team, scaling to full 400k-URL runs only after the results passed their analysis.",
+            "Parallelised keyword generation across Cloud Run Jobs with task-index row splitting and OpenAI rate-limit handling, processing 400k URLs in 4–5 days on lightweight models to keep cost low at 12M-keyword volume.",
+            "Found and fixed an authentication flaw in the FastAPI admin middleware, which trusted an unverified user identity from the query string.",
+            "Built core services for SEO Suite V2, a six-tool keyword and content platform on Next.js, FastAPI and Cloud Run.",
+            "Built a RAG help assistant over the documentation for SEO Suite V2 and the team's other internal tools, using hybrid BM25 and FAISS retrieval, so SEO users can learn and run each tool without the data team. Evaluated it with RAGAS at 0.96 faithfulness and 0.88 answer relevancy."
+          ]
+        },
+        {
+          "title": "Associate, Data Scientist",
+          "period": "Feb 2025 – Feb 2026",
+          "bullets": [
+            "Built Bayesian marketing mix models with Google Meridian (MCMC) for a client engagement refreshed every six months, validating convergence with R-hat across channel, adstock and saturation parameters. The outputs set the client's channel spend recommendations.",
+            "Developed a LangChain agentic chatbot that generates structured client reports from marketing data, replacing manual report assembly.",
+            "Wrote BigQuery pipelines that merge and deduplicate versioned marketing datasets (resolving up to 60x duplicated URL rows), plus a Search Console API ingestion feeding a causal-impact analysis on ~1,500 target URLs."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "SlashMark",
+      "location": "",
+      "period": "Aug 2024 – Oct 2024",
+      "roles": [
+        {
+          "title": "Data Science Intern",
+          "period": "Aug 2024 – Oct 2024",
+          "bullets": [
+            "Built a hybrid music recommender combining collaborative and content-based filtering, and analysed Black Friday retail sales to surface purchasing patterns by customer segment."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "LLM & GenAI",
+      "icon": "spark",
+      "color": "lilac",
+      "items": [
+        "LangChain",
+        "RAG",
+        "Hybrid retrieval (BM25 + FAISS)",
+        "Embeddings",
+        "Agentic workflows",
+        "Gemini",
+        "OpenAI API",
+        "Prompt engineering",
+        "LLM evaluation (RAGAS)"
+      ]
+    },
+    {
+      "group": "Backend & Cloud",
+      "icon": "cloud",
+      "color": "sky",
+      "items": [
+        "Python",
+        "FastAPI",
+        "REST APIs",
+        "GCP (Cloud Run, Cloud Run Jobs, GCS)",
+        "Docker",
+        "GitHub Actions (CI/CD)",
+        "Next.js",
+        "Django",
+        "Playwright",
+        "Git"
+      ]
+    },
+    {
+      "group": "ML & Statistics",
+      "icon": "curve",
+      "color": "rose",
+      "items": [
+        "Bayesian inference (MCMC)",
+        "Google Meridian",
+        "Marketing mix modelling",
+        "Causal impact",
+        "Recommender systems"
+      ]
+    },
+    {
+      "group": "Data",
+      "icon": "db",
+      "color": "sage",
+      "items": [
+        "SQL",
+        "BigQuery",
+        "Pipeline design",
+        "GA4 API",
+        "Search Console API",
+        "Keyword Planner API"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.E. in Artificial Intelligence & Machine Learning",
+      "school": "Dayananda Sagar University",
+      "location": "Bangalore",
+      "date": "Oct 2024"
+    }
+  ],
+  "certifications": []
+}

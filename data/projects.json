@@ -1,25 +1,351 @@
 [
   {
-    "title": "Agentic SEO Optimisation Pipeline",
-    "description": "An agentic AI pipeline that automates end-to-end SEO organic optimisation, compressing what took the SEO team years of manual effort into months of fully automated analysis. Built on multi-agent workflows with LLM orchestration to handle real-world SEO problem-solving at scale.",
-    "tech": ["Python", "Agentic AI", "LLM Orchestration", "Multi-Agent Workflows", "GCP", "Cloud Run", "Docker"],
+    "id": "audit-platform",
+    "title": "Website audit platform",
+    "tagline": "Technical SEO audits that used to take a month or more now finish in a few hours.",
     "org": "Brainlabs Digital",
-    "period": "2025 – Present",
+    "period": "Sep 2026 – Present",
+    "group": "work",
+    "status": "live",
+    "color": "sage",
+    "cover": "checks",
+    "highlights": [
+      "207 checks across 15 sections",
+      "Plugin registry, one runner per check",
+      "Deterministic verdicts, LLM writes the fixes"
+    ],
+    "metrics": [
+      {
+        "value": "207",
+        "label": "checks"
+      },
+      {
+        "value": "15",
+        "label": "sections"
+      },
+      {
+        "value": "Hours",
+        "label": "not a month"
+      }
+    ],
+    "details": [
+      "Runs a 207-check, 15-section checklist covering analytics configuration, Search Console, Core Web Vitals, structured data and AI-search readiness, and flags the checks that need a human to review them.",
+      "Built as a plugin-style check registry on Cloud Run with one runner per check ID, so each new audit section ships without touching the core.",
+      "Each check is wired to its own data source: GA4 Admin and Data APIs, PageSpeed and CrUX APIs, headless Playwright crawls, and third-party crawl and backlink data.",
+      "Pass or fail comes from real configuration and crawl data. A Gemini layer (LangChain) only writes the findings and fixes, and falls back to templated text if the model is unavailable.",
+      "Results are written to BigQuery and served to the frontend."
+    ],
+    "stack": [
+      "Cloud Run",
+      "Playwright",
+      "GA4 API",
+      "PageSpeed + CrUX",
+      "Gemini",
+      "LangChain",
+      "BigQuery"
+    ],
     "featured": true
   },
   {
-    "title": "Bayesian Marketing Mix Modelling",
-    "description": "A Marketing Mix Modelling solution giving clients full visibility and control over media spend allocation across channels, feeding directly into budget strategy decisions. Models were fit with MCMC and validated through R-hat convergence diagnostics across media channel coefficients, adstock and saturation parameters.",
-    "tech": ["Python", "Bayesian Inference", "MCMC", "Statistical Modelling", "BigQuery", "SQL"],
+    "id": "halcyon",
+    "title": "Halcyon keyword map",
+    "tagline": "A multi-stage LLM pipeline that turns a 400k-page website into a search-validated, URL-level keyword map.",
+    "org": "Brainlabs Digital",
+    "period": "Feb 2026 – Present",
+    "group": "work",
+    "status": "live",
+    "color": "sky",
+    "cover": "fanin",
+    "highlights": [
+      "~12M candidate keywords per site",
+      "Cut to ~1M with real search demand",
+      "Full map delivered in ~10 days"
+    ],
+    "metrics": [
+      {
+        "value": "400k",
+        "label": "pages per site",
+        "short": "pages"
+      },
+      {
+        "value": "~12M",
+        "label": "candidates"
+      },
+      {
+        "value": "~1M",
+        "label": "validated"
+      },
+      {
+        "value": "10+",
+        "label": "clients"
+      }
+    ],
+    "details": [
+      "For a 400k-page site, an LLM generates ~12M candidate keywords from page titles and headings, cut to ~1M with real search demand via the Google Keyword Planner API.",
+      "An idea-generation pass catches missed terms, and a FAISS embedding index matches each new keyword to its closest page. The full map is delivered in ~10 days end to end.",
+      "Keyword generation runs in parallel across Cloud Run Jobs, with task-index row splitting and OpenAI rate-limit handling. 400k URLs process in 4–5 days on lightweight models, which keeps cost low at 12M-keyword volume.",
+      "Every pipeline change runs on a test set first and gets reviewed with the SEO team. Full 400k-URL runs only happen after the results pass their analysis.",
+      "Used for 10+ retail and consumer-tech clients. I led it as Senior Associate and now own it in production."
+    ],
+    "stack": [
+      "OpenAI API",
+      "Keyword Planner API",
+      "FAISS",
+      "Cloud Run Jobs",
+      "Python",
+      "BigQuery"
+    ],
+    "featured": true
+  },
+  {
+    "id": "rag-assistant",
+    "title": "RAG help assistant",
+    "tagline": "Lets SEO users learn and run each internal tool without waiting on the data team.",
+    "org": "Brainlabs Digital",
+    "period": "2026",
+    "group": "work",
+    "status": "shipped",
+    "color": "lilac",
+    "cover": "retrieval",
+    "highlights": [
+      "Hybrid BM25 + FAISS retrieval",
+      "Covers SEO Suite V2 and other tools",
+      "Evaluated with RAGAS"
+    ],
+    "metrics": [
+      {
+        "value": "0.96",
+        "label": "faithfulness"
+      },
+      {
+        "value": "0.88",
+        "label": "answer relevancy",
+        "short": "relevancy"
+      }
+    ],
+    "details": [
+      "A help assistant over the documentation for SEO Suite V2 and the team's other internal tools.",
+      "Retrieval is hybrid, combining BM25 keyword search with FAISS embeddings.",
+      "Evaluated with RAGAS at 0.96 faithfulness and 0.88 answer relevancy."
+    ],
+    "stack": [
+      "RAG",
+      "BM25",
+      "FAISS",
+      "Embeddings",
+      "RAGAS",
+      "Python"
+    ]
+  },
+  {
+    "id": "seo-suite",
+    "title": "SEO Suite V2",
+    "tagline": "A six-tool keyword and content platform for the SEO team, which I now own in production.",
+    "org": "Brainlabs Digital",
+    "period": "Feb 2026 – Present",
+    "group": "work",
+    "status": "live",
+    "color": "butter",
+    "cover": "tiles",
+    "highlights": [
+      "Six tools on one platform",
+      "Next.js, FastAPI and Cloud Run",
+      "Trained the 40-person SEO team"
+    ],
+    "metrics": [
+      {
+        "value": "6",
+        "label": "tools"
+      },
+      {
+        "value": "40",
+        "label": "people trained"
+      },
+      {
+        "value": "10+",
+        "label": "client accounts"
+      }
+    ],
+    "details": [
+      "Built core services for SEO Suite V2, a six-tool keyword and content platform on Next.js, FastAPI and Cloud Run.",
+      "Found and fixed an authentication flaw in the FastAPI admin middleware, which trusted an unverified user identity from the query string.",
+      "Now own it in production across 10+ client accounts. I trained the 40-person SEO team on the tools and turn their bug and quality reports into fixes in keyword generation and data integrations."
+    ],
+    "stack": [
+      "Next.js",
+      "FastAPI",
+      "Cloud Run",
+      "Python",
+      "REST APIs"
+    ]
+  },
+  {
+    "id": "diagnosis-agent",
+    "title": "Website diagnosis agent",
+    "tagline": "Give it a URL and a symptom, and it comes back with a root cause, a fix and the evidence it used.",
+    "org": "Personal project",
+    "period": "In progress",
+    "group": "personal",
+    "status": "building",
+    "color": "graphite",
+    "cover": "tree",
+    "highlights": [
+      "Supervisor routes to three specialist agents",
+      "PageSpeed, CrUX, robots, sitemap, schema",
+      "Eval set of pages with planted faults"
+    ],
+    "metrics": [
+      {
+        "value": "3",
+        "label": "specialist agents"
+      }
+    ],
+    "details": [
+      "A multi-agent system that takes a URL and a symptom, such as a traffic drop, a page not being indexed or a slow mobile load, and investigates it.",
+      "A supervisor routes to performance, indexing and structured-data agents. They call the PageSpeed and CrUX APIs, run robots.txt and sitemap checks, render pages with Playwright and parse schema, then return a root cause and fix with the evidence used.",
+      "Building an eval set of test pages with planted faults to score diagnosis accuracy, tool calls per run and cost per run, with every eval run logged to BigQuery."
+    ],
+    "stack": [
+      "LangGraph",
+      "Gemini",
+      "FastAPI",
+      "Cloud Run",
+      "Playwright",
+      "BigQuery"
+    ]
+  },
+  {
+    "id": "analyst-agent",
+    "title": "BigQuery data-analyst agent",
+    "tagline": "Answers plain-English business questions over a BigQuery warehouse, with a chart and a cost cap.",
+    "org": "Personal project",
+    "period": "In progress",
+    "group": "personal",
+    "status": "building",
+    "color": "terminal",
+    "cover": "sql",
+    "highlights": [
+      "Reads the schema and writes the SQL",
+      "Dry-runs every query against a cost cap",
+      "Fixes its own errors before answering"
+    ],
+    "metrics": [
+      {
+        "value": "50",
+        "label": "question gold set"
+      }
+    ],
+    "details": [
+      "The agent reads the schema, writes SQL, dry-runs it against a bytes-scanned cost cap, executes it, inspects the result and corrects its own errors. It returns an answer with a chart.",
+      "Guardrails are read-only access and the dry-run cost cap.",
+      "Building a 50-question gold set with reference SQL on the public thelook_ecommerce dataset to score execution accuracy, retry rate and cost per question."
+    ],
+    "stack": [
+      "LangGraph",
+      "Gemini",
+      "BigQuery",
+      "FastAPI",
+      "Cloud Run"
+    ]
+  },
+  {
+    "id": "mmm",
+    "title": "Bayesian marketing mix models",
+    "tagline": "Models that set a client's channel spend recommendations, refreshed every six months.",
     "org": "Brainlabs Digital",
     "period": "Jul 2025 – Feb 2026",
-    "featured": true
+    "group": "work",
+    "status": "shipped",
+    "color": "rose",
+    "cover": "posterior",
+    "highlights": [
+      "Google Meridian, fit with MCMC",
+      "R-hat checks on adstock and saturation",
+      "Sets the client's channel spend"
+    ],
+    "metrics": [
+      {
+        "value": "6 mo",
+        "label": "refresh cycle"
+      }
+    ],
+    "details": [
+      "Built Bayesian marketing mix models with Google Meridian (MCMC) for a client engagement refreshed every six months.",
+      "Validated convergence with R-hat across channel, adstock and saturation parameters.",
+      "The outputs set the client's channel spend recommendations."
+    ],
+    "stack": [
+      "Google Meridian",
+      "MCMC",
+      "Bayesian inference",
+      "Python",
+      "BigQuery"
+    ]
   },
   {
-    "title": "Agentic Reporting Chatbot",
-    "description": "A LangChain-based agentic chatbot that generates client reports automatically, cutting manual reporting effort through context-aware, structured LLM outputs. My first project on joining, and the foundation for the agentic work that followed.",
-    "tech": ["Python", "LangChain", "LLM Engineering", "Prompt Engineering", "Conversational AI", "FastAPI"],
+    "id": "report-chatbot",
+    "title": "Agentic reporting chatbot",
+    "tagline": "Generates structured client reports from marketing data, so nobody assembles them by hand.",
     "org": "Brainlabs Digital",
-    "period": "2025"
+    "period": "2025",
+    "group": "work",
+    "status": "shipped",
+    "color": "peach",
+    "cover": "chat",
+    "highlights": [
+      "Built as a LangChain agent",
+      "Structured reports from marketing data",
+      "My first project at Brainlabs"
+    ],
+    "metrics": [],
+    "details": [
+      "A LangChain agentic chatbot that generates structured client reports from marketing data, replacing manual report assembly.",
+      "My first project on joining Brainlabs, and the start of the agentic work that followed."
+    ],
+    "stack": [
+      "LangChain",
+      "Python",
+      "LLM engineering",
+      "Prompt engineering"
+    ]
+  },
+  {
+    "id": "pipelines",
+    "title": "Marketing data pipelines",
+    "tagline": "BigQuery pipelines that clean versioned marketing data and feed a causal-impact analysis.",
+    "org": "Brainlabs Digital",
+    "period": "2025 – 2026",
+    "group": "work",
+    "status": "shipped",
+    "color": "teal",
+    "cover": "causal",
+    "highlights": [
+      "Merges and dedupes versioned datasets",
+      "Search Console API ingestion",
+      "Causal impact on ~1,500 URLs"
+    ],
+    "metrics": [
+      {
+        "value": "60x",
+        "label": "duplicate rows resolved",
+        "short": "duplicate rows"
+      },
+      {
+        "value": "~1,500",
+        "label": "target URLs",
+        "short": "URLs"
+      }
+    ],
+    "details": [
+      "BigQuery pipelines that merge and deduplicate versioned marketing datasets, resolving up to 60x duplicated URL rows.",
+      "A Search Console API ingestion feeds a causal-impact analysis on ~1,500 target URLs."
+    ],
+    "stack": [
+      "BigQuery",
+      "SQL",
+      "Search Console API",
+      "Causal impact",
+      "Python"
+    ]
   }
 ]

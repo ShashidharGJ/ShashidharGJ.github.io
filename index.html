@@ -1,62 +1,138 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shashidhar G J — Data Scientist | AI/ML & Agentic AI Engineer</title>
-<meta name="description" content="Shashidhar G J is a Data Scientist and AI/ML Engineer in Bangalore building agentic AI systems, LLM-powered automation, and production ML pipelines on GCP.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shashidhar G J · Data Scientist and AI/ML Engineer</title>
+<meta name="description" content="Data scientist and AI/ML engineer in Bangalore. I build LLM pipelines, RAG systems and agents that run in production on Google Cloud.">
 <meta name="author" content="Shashidhar G J">
-<meta name="theme-color" content="#08080c">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f8">
+<link rel="canonical" href="https://shashidhargj.github.io/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shashidhar G J — Data Scientist | AI/ML & Agentic AI Engineer">
-<meta property="og:description" content="Building agentic AI systems, LLM-powered automation, and production ML pipelines on GCP.">
-<meta property="og:url" content="https://shashidharjgowda.github.io/">
+<meta property="og:url" content="https://shashidhargj.github.io/">
+<meta property="og:title" content="Shashidhar G J · Data Scientist and AI/ML Engineer">
+<meta property="og:description" content="LLM pipelines, RAG systems and agents that run in production on Google Cloud.">
+<meta property="og:image" content="https://shashidhargj.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shashidhar G J: ideas in, working AI out. Shipped.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shashidhargj.github.io/assets/og.png">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>
+  /* Runs before first paint so the saved theme never flashes. Light is the default. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shashidhar G J",
+  "jobTitle": "Senior Specialist, Data Scientist",
+  "worksFor": { "@type": "Organization", "name": "Brainlabs Digital" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dayananda Sagar University" },
+  "url": "https://shashidhargj.github.io/",
+  "sameAs": [
+    "https://www.linkedin.com/in/shashidhar-g-j-785320321",
+    "https://github.com/ShashidharGJ"
+  ],
+  "knowsAbout": ["LLM engineering", "Retrieval-augmented generation", "Agentic AI", "Bayesian inference", "Google Cloud"]
+}
+</script>
 </head>
 <body>
 
-<a href="#main" class="skip-link">Skip to content</a>
+<a href="#main" class="skip">Skip to content</a>
 
-<!-- Ambient layers -->
-<div class="grain" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true">
-  <span class="aurora__blob aurora__blob--1"></span>
-  <span class="aurora__blob aurora__blob--2"></span>
-  <span class="aurora__blob aurora__blob--3"></span>
+<!-- Icon sprite: UI icons are hand-drawn strokes, tool logos come from Simple Icons (CC0). -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 24 24"><rect x="2" y="14" width="7" height="7" rx="1.4"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.4" opacity=".62"/><rect x="15" y="3" width="7" height="7" rx="1.4" opacity=".34"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M3.5 7 12 13l8.5-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-3.8a2.5 2.5 0 0 1 5 0V17M12 10.5V17"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.5 3c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5z"/><path d="M18.5 14.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.4 4.6 4.6 0 0 0 7 18.5z"/><path d="M9.5 14.5h5"/></symbol>
+  <symbol id="i-curve" viewBox="0 0 24 24"><path d="M4 3.5V20h16.5"/><path d="M7 17 19.5 6.5"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13" r="1.3"/><circle cx="11" cy="16.5" r="1.3"/><circle cx="13" cy="9.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/><circle cx="18.5" cy="5" r="1.3"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.45 3.1 2.6 7 2.6s7-1.15 7-2.6V6"/><path d="M5 12c0 1.45 3.1 2.6 7 2.6s7-1.15 7-2.6"/></symbol>
+  <symbol id="l-django" viewBox="0 0 24 24"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></symbol>
+  <symbol id="l-docker" viewBox="0 0 24 24"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></symbol>
+  <symbol id="l-fastapi" viewBox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+  <symbol id="l-git" viewBox="0 0 24 24"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></symbol>
+  <symbol id="l-githubactions" viewBox="0 0 24 24"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+  <symbol id="l-googlebigquery" viewBox="0 0 24 24"><path d="M5.676 10.595h2.052v5.244a5.892 5.892 0 0 1-2.052-2.088v-3.156zm18.179 10.836a.504.504 0 0 1 0 .708l-1.716 1.716a.504.504 0 0 1-.708 0l-4.248-4.248a.206.206 0 0 1-.007-.007c-.02-.02-.028-.045-.043-.066a10.736 10.736 0 0 1-6.334 2.065C4.835 21.599 0 16.764 0 10.799S4.835 0 10.8 0s10.799 4.835 10.799 10.8c0 2.369-.772 4.553-2.066 6.333.025.017.052.028.074.05l4.248 4.248zm-5.028-10.632a8.015 8.015 0 1 0-8.028 8.028h.024a8.016 8.016 0 0 0 8.004-8.028zm-4.86 4.98a6.002 6.002 0 0 0 2.04-2.184v-1.764h-2.04v3.948zm-4.5.948c.442.057.887.08 1.332.072.4.025.8.025 1.2 0V7.692H9.468v9.035z"/></symbol>
+  <symbol id="l-googlecloud" viewBox="0 0 24 24"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></symbol>
+  <symbol id="l-googlegemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
+  <symbol id="l-langchain" viewBox="0 0 24 24"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></symbol>
+  <symbol id="l-langgraph" viewBox="0 0 24 24"><path d="M5 19H10A5 5 0 115 14ZM19 14A5 5 0 1114 19H19ZM10 5A5 5 0 105 10V5ZM19 5V10A5 5 0 1014 5Z"/></symbol>
+  <symbol id="l-nextdotjs" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></symbol>
+  <symbol id="l-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+  <symbol id="l-playwright" viewBox="0 0 24 24"><path d="M23.996 7.462c-.056.837-.257 2.135-.716 3.85-.995 3.715-4.27 10.874-10.42 9.227-6.15-1.65-5.407-9.487-4.412-13.201.46-1.716.934-2.94 1.305-3.694.42-.853.846-.289 1.815.523.684.573 2.41 1.791 5.011 2.488 2.601.697 4.706.506 5.583.352 1.245-.219 1.897-.494 1.834.455Zm-9.807 3.863s-.127-1.819-1.773-2.286c-1.644-.467-2.613 1.04-2.613 1.04Zm4.058 4.539-7.769-2.172s.446 2.306 3.338 3.153c2.862.836 4.43-.98 4.43-.981Zm2.701-2.51s-.13-1.818-1.773-2.286c-1.644-.469-2.612 1.038-2.612 1.038ZM8.57 18.23c-4.749 1.279-7.261-4.224-8.021-7.08C.197 9.831.044 8.832.003 8.188c-.047-.73.455-.52 1.415-.354.677.118 2.3.261 4.308-.28a11.28 11.28 0 0 0 2.41-.956c-.058.197-.114.4-.17.61-.433 1.618-.827 4.055-.632 6.426-1.976.732-2.267 2.423-2.267 2.423l2.524-.715c.227 1.002.6 1.987 1.15 2.838a5.914 5.914 0 0 1-.171.049Zm-4.188-6.298c1.265-.333 1.363-1.631 1.363-1.631l-3.374.888s.745 1.076 2.01.743Z"/></symbol>
+  <symbol id="l-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+</svg>
+
+<!-- ============ TOP STRIP ============ -->
+<div class="strip" id="strip">
+  <div class="strip__inner">
+    <span class="badge badge--live"><i></i>Live</span>
+    <strong>Website audit platform is live</strong>
+    <span class="strip__sub">207 checks in a few hours, instead of a month</span>
+    <button type="button" class="strip__cta" data-open="audit-platform" aria-label="See how the website audit platform works"><span class="strip__cta-label">See how it works</span> <svg class="i"><use href="#i-arrow"/></svg></button>
+  </div>
+  <button type="button" class="strip__close" id="strip-close" aria-label="Dismiss announcement"><svg class="i"><use href="#i-x"/></svg></button>
 </div>
-<div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <div class="container nav__inner">
-    <a href="#top" class="nav__logo" aria-label="Home">
-      <span class="nav__logo-mark">SJ</span>
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand" aria-label="Shashidhar G J, back to top">
+      <svg class="brand__mark"><use href="#mark"/></svg>
+      <span class="brand__name">shashidhar</span>
+      <span class="brand__tag">DS</span>
     </a>
 
-    <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <span class="nav__pill" id="nav-pill" aria-hidden="true"></span>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#approach">How I work</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
+      <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="nav__actions">
-      <button class="icon-btn" id="theme-toggle" aria-label="Toggle colour theme" title="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="i i--moon"><use href="#i-moon"/></svg>
+        <svg class="i i--sun"><use href="#i-sun"/></svg>
       </button>
-      <button class="icon-btn nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
+      <a href="assets/Shashidhar_GJ_Resume.pdf" class="btn btn--outline btn--sm nav__resume" download>Résumé</a>
+      <button type="button" class="icon-btn nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="i"><use href="#i-menu"/></svg>
       </button>
     </div>
   </div>
@@ -66,324 +142,248 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero__spot" id="hero-spot" aria-hidden="true"></div>
+  <div class="hero__rings" aria-hidden="true"></div>
 
-  <div class="container hero__inner" id="hero-inner">
-    <p class="hero__eyebrow" data-anim="fade-up">
-      <span class="dot"></span> Data Scientist at Brainlabs Digital
+  <div class="wrap hero__inner">
+    <a href="#experience" class="pill-link" data-reveal>
+      <span class="badge badge--now">Now</span>
+      <span>Senior Specialist, Data Scientist<span class="pill-link__org"> at Brainlabs</span></span>
+      <svg class="i"><use href="#i-arrow"/></svg>
+    </a>
+
+    <h1 class="hero__title" data-reveal>
+      <span class="hero__line">Ideas in,</span> <span class="hero__line">working AI out.</span> <span class="pixel" id="hero-pixel">Shipped.</span>
+    </h1>
+
+    <p class="hero__lede" data-reveal>
+      I'm Shashidhar G J, a data scientist at Brainlabs in Bangalore. I build LLM pipelines,
+      RAG systems and agents on Google Cloud, then own them in production.
     </p>
 
-    <h1 class="hero__name" data-split>Shashidhar G J</h1>
+    <div class="hero__ctas" data-reveal>
+      <a href="#work" class="btn btn--ink btn--lg">See the work <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a href="assets/Shashidhar_GJ_Resume.pdf" class="link-u" download><svg class="i"><use href="#i-down"/></svg> Download résumé</a>
+    </div>
+  </div>
 
-    <p class="hero__role" data-anim="fade-up" data-delay="180">
-      <span>Agentic AI</span><i>/</i><span>LLM Engineering</span><i>/</i><span>Machine Learning</span>
-    </p>
-
-    <p class="hero__pitch" data-anim="fade-up" data-delay="260">
-      I build agentic AI systems and LLM-powered automation that reach production.
-      Right now I am architecting multi-agent pipelines that compress years of manual
-      SEO analysis into months, and Bayesian models that decide where millions in media
-      spend should go.
-    </p>
-
-    <div class="hero__cta" data-anim="fade-up" data-delay="340">
-      <a href="#projects" class="btn btn--primary" data-magnetic>
-        View Projects
-        <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="assets/Shashidhar_GJ_Resume.pdf" class="btn btn--ghost" download data-magnetic>
-        <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
-        Résumé
-      </a>
+  <!-- Floating artefacts: every figure on them comes from the résumé. Decorative, so hidden from screen readers;
+       the same facts appear in the project cards and the experience section. -->
+  <div class="hero__float" aria-hidden="true">
+    <div class="art art--covers" data-depth="0.10" style="--r:-4deg">
+      <div class="mini mini--1" data-cover="posterior"></div>
+      <div class="mini mini--2" data-cover="fanin"></div>
+      <div class="mini mini--3" data-cover="checks"></div>
+      <p class="mini__caption">Bayesian MMM · Halcyon · Audit</p>
     </div>
 
-    <ul class="hero__meta" data-anim="fade-up" data-delay="420">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Bangalore, India
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-        <a href="mailto:shashidhar1817@gmail.com">shashidhar1817@gmail.com</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.6a2.6 2.6 0 0 1 5.2 0V17"/></svg>
-        <a href="https://linkedin.com/in/shashidhar-g-j" target="_blank" rel="noopener">LinkedIn</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4.1a3.2 3.2 0 0 0-.9-2.5c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.5-.5-4.8 1.8a12 12 0 0 0-6 0C4.5 1.4 3 1.9 3 1.9a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 1.5 8.9c0 5 3 6.2 6 6.5a3.2 3.2 0 0 0-.9 2.5V22M6.6 17.7c-3.8 1.4-3.8-2.4-5.6-2.9"/></svg>
-        <a href="https://github.com/ShashidharJGowda" target="_blank" rel="noopener">GitHub</a>
-      </li>
+    <div class="art art--note" data-depth="0.06" style="--r:2.5deg">
+      <p class="art__kicker">Eval note · RAG assistant</p>
+      <p class="art__title">Help assistant over the team's docs</p>
+      <p class="art__body">Hybrid BM25 + FAISS retrieval, so SEO users can run each tool without the data team.</p>
+      <div class="art__rule"></div>
+      <div class="meter"><span>faithfulness</span><i style="--v:.96"></i><b>0.96</b></div>
+      <div class="meter"><span>answer relevancy</span><i style="--v:.88"></i><b>0.88</b></div>
+    </div>
+
+    <div class="art art--pill" data-depth="0.13" style="--r:-1.5deg">
+      <span class="art__pilltag">Audit run</span>
+      <span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <b>207 / 207</b><span class="art__pillunit">checks</span>
+    </div>
+
+    <div class="art art--trace art--ghost" data-depth="0.03" style="--r:4deg">
+      <p class="art__kicker">Halcyon · one site</p>
+      <ol class="trace">
+        <li><span>pages</span><b>400,000</b></li>
+        <li><span>candidate keywords</span><b>~12M</b></li>
+        <li><span>with search demand</span><b>~1M</b></li>
+        <li><span>matched to pages</span><b>FAISS</b></li>
+        <li class="ok"><span>map delivered</span><b>~10 days</b></li>
+      </ol>
+    </div>
+
+    <div class="art art--term" data-depth="0.04" style="--r:-4deg">
+      <div class="term__bar"><i></i><i></i><i></i><span>~/ideas</span></div>
+      <ol class="term">
+        <li><span class="term__p">$</span> ship ./idea</li>
+        <li><span class="term__ok">✓</span> prototype built</li>
+        <li><span class="term__ok">✓</span> test set passed</li>
+        <li><span class="term__ok">✓</span> deployed to Cloud Run</li>
+        <li class="term__live"><span class="term__dot">●</span> live in production<span class="term__cursor"></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="tools" aria-labelledby="tools-title">
+  <p class="eyebrow eyebrow--center" id="tools-title">Tools I ship with</p>
+  <ul class="tools__row wrap">
+    <li><svg class="logo"><use href="#l-python"/></svg>Python</li>
+    <li><svg class="logo"><use href="#l-langchain"/></svg>LangChain</li>
+    <li><svg class="logo"><use href="#l-langgraph"/></svg>LangGraph</li>
+    <li><svg class="logo"><use href="#l-googlegemini"/></svg>Gemini</li>
+    <li><svg class="logo"><use href="#l-openai"/></svg>OpenAI</li>
+    <li><svg class="logo"><use href="#l-googlecloud"/></svg>Google Cloud</li>
+    <li><svg class="logo"><use href="#l-googlebigquery"/></svg>BigQuery</li>
+    <li><svg class="logo"><use href="#l-fastapi"/></svg>FastAPI</li>
+    <li><svg class="logo"><use href="#l-docker"/></svg>Docker</li>
+  </ul>
+  <div class="marquee" id="marquee">
+    <ul class="marquee__track">
+      <li><svg class="logo"><use href="#l-nextdotjs"/></svg>Next.js</li>
+      <li><svg class="logo"><use href="#l-playwright"/></svg>Playwright</li>
+      <li><svg class="logo"><use href="#l-githubactions"/></svg>GitHub Actions</li>
+      <li><span class="glyph">◆</span>RAG</li>
+      <li><span class="glyph">◆</span>BM25 + FAISS</li>
+      <li><span class="glyph">◆</span>RAGAS</li>
+      <li><span class="glyph">◆</span>Cloud Run Jobs</li>
+      <li><span class="glyph">◆</span>Google Meridian</li>
+      <li><span class="glyph">◆</span>MCMC</li>
+      <li><span class="glyph">◆</span>Causal impact</li>
+      <li><span class="glyph">◆</span>GA4 API</li>
+      <li><span class="glyph">◆</span>Search Console API</li>
+      <li><span class="glyph">◆</span>Keyword Planner API</li>
+      <li><span class="glyph">◆</span>PageSpeed + CrUX</li>
+      <li><svg class="logo"><use href="#l-django"/></svg>Django</li>
+      <li><svg class="logo"><use href="#l-git"/></svg>Git</li>
     </ul>
   </div>
+</section>
 
-  <div class="hero__scroll" aria-hidden="true">
-    <span class="hero__scroll-line"></span>
-    <span class="hero__scroll-text">Scroll</span>
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="h2">Things I've built and run</h2>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
+        <button type="button" data-filter="work" aria-pressed="false">At Brainlabs <span data-count="work"></span></button>
+        <button type="button" data-filter="personal" aria-pressed="false">Personal <span data-count="personal"></span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="work-grid" aria-live="polite"></div>
+    <noscript><p class="fallback">The project cards need JavaScript. The <a href="assets/Shashidhar_GJ_Resume.pdf">résumé PDF</a> lists every project.</p></noscript>
   </div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <div class="marquee__group">
-      <span>Python</span><i>◆</i><span>Agentic AI</span><i>◆</i><span>LangChain</span><i>◆</i>
-      <span>LLM Engineering</span><i>◆</i><span>BigQuery</span><i>◆</i><span>Bayesian Inference</span><i>◆</i>
-      <span>FastAPI</span><i>◆</i><span>GCP</span><i>◆</i><span>Docker</span><i>◆</i><span>MCMC</span><i>◆</i>
-      <span>SQL</span><i>◆</i><span>Cloud Run</span><i>◆</i>
-    </div>
-    <div class="marquee__group">
-      <span>Python</span><i>◆</i><span>Agentic AI</span><i>◆</i><span>LangChain</span><i>◆</i>
-      <span>LLM Engineering</span><i>◆</i><span>BigQuery</span><i>◆</i><span>Bayesian Inference</span><i>◆</i>
-      <span>FastAPI</span><i>◆</i><span>GCP</span><i>◆</i><span>Docker</span><i>◆</i><span>MCMC</span><i>◆</i>
-      <span>SQL</span><i>◆</i><span>Cloud Run</span><i>◆</i>
-    </div>
-  </div>
-</div>
+<!-- ============ HOW I WORK ============ -->
+<section class="section section--tint" id="approach">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>How I work</p>
+    <h2 class="h2 h2--wide" data-reveal>I build with the people who'll use the tool, and I stay on after it ships.</h2>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="container">
-    <header class="section__head" data-anim="fade-up">
-      <span class="section__num">01</span>
-      <h2 class="section__title" data-split>About</h2>
-    </header>
+    <p class="about" data-reveal>
+      For about two years I've built and run LLM pipelines, RAG systems and backend services on Google Cloud.
+      Most of it is for Brainlabs' SEO team, at a scale where one run covers 400,000 pages, so cost and
+      rate limits get designed in from the start. Before that I built Bayesian marketing mix models that set
+      a client's channel spend.
+    </p>
 
-    <div class="about">
-      <div class="about__text">
-        <p class="about__lead" data-anim="fade-up">
-          I turn research-grade modelling into systems that other people can actually rely on.
-        </p>
-        <p data-anim="fade-up" data-delay="80">
-          I am a Data Scientist and AI/ML Engineer with around two years of experience designing
-          and shipping agentic AI systems, LLM-powered automation and production ML pipelines
-          on Google Cloud.
-        </p>
-        <p data-anim="fade-up" data-delay="140">
-          My work has spanned agentic workflows built with LangChain, conversational AI for
-          automated report generation, and Bayesian Marketing Mix Models that directly inform
-          how clients allocate media budget.
-        </p>
-        <p data-anim="fade-up" data-delay="200">
-          I am comfortable across the stack, from Python, SQL and FastAPI through to BigQuery
-          and containerised deployment, and I care most about GenAI and agentic systems that
-          solve real business problems at scale.
-        </p>
-      </div>
+    <ol class="steps">
+      <li class="step" data-reveal>
+        <span class="step__n">01</span>
+        <h3>Start with the workflow</h3>
+        <p>I work directly with the non-technical people who'll use the tool, and turn the way they already work into something that runs on its own.</p>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step__n">02</span>
+        <h3>Test set before full run</h3>
+        <p>Every pipeline change runs on a test set and gets reviewed with the SEO team. Full 400k-URL runs only happen once the results pass their analysis.</p>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step__n">03</span>
+        <h3>Own it in production</h3>
+        <p>Halcyon and SEO Suite V2 run across 10+ client accounts. I trained the 40-person SEO team on them, and I turn their bug and quality reports into fixes.</p>
+      </li>
+    </ol>
 
-      <div class="bento">
-        <article class="bento__tile bento__tile--wide" data-tilt data-anim="fade-up" data-delay="120">
-          <span class="bento__num"><span data-count="2">0</span><em>+</em></span>
-          <span class="bento__label">Years shipping ML and GenAI to production</span>
-        </article>
-        <article class="bento__tile" data-tilt data-anim="fade-up" data-delay="180">
-          <span class="bento__num bento__num--sm">Multi&#8209;agent</span>
-          <span class="bento__label">LLM orchestration, live</span>
-        </article>
-        <article class="bento__tile" data-tilt data-anim="fade-up" data-delay="240">
-          <span class="bento__num bento__num--sm">Bayesian</span>
-          <span class="bento__label">MMM with MCMC diagnostics</span>
-        </article>
-        <article class="bento__tile bento__tile--wide" data-tilt data-anim="fade-up" data-delay="300">
-          <span class="bento__num bento__num--sm">GCP native</span>
-          <span class="bento__label">BigQuery, Cloud Run, GitHub Actions CI/CD</span>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section class="section section--alt" id="skills">
-  <div class="container">
-    <header class="section__head" data-anim="fade-up">
-      <span class="section__num">02</span>
-      <h2 class="section__title" data-split>Skills</h2>
-    </header>
-
-    <div class="skills">
-      <article class="skill-card" data-spotlight data-anim="fade-up">
-        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-        <h3>Languages &amp; ML</h3>
-        <ul class="tags">
-          <li>Python</li><li>SQL</li><li>Machine Learning</li>
-          <li>Statistical Modelling</li><li>Bayesian Inference</li>
-          <li>Recommendation Systems</li>
-        </ul>
-      </article>
-
-      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="80">
-        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.4 10 10.4M17.4 7.4 14 10.4M6.6 16.6 10 13.6M17.4 16.6 14 13.6"/></svg></div>
-        <h3>AI &amp; Agentic Frameworks</h3>
-        <ul class="tags">
-          <li>Agentic AI</li><li>LangChain</li><li>LLM Engineering</li>
-          <li>Prompt Engineering</li><li>Workflow Automation</li>
-          <li>Conversational AI</li>
-        </ul>
-      </article>
-
-      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="160">
-        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .3-9 6 6 0 0 0-11.6 1.4A3.8 3.8 0 0 0 7 19z"/></svg></div>
-        <h3>Cloud &amp; DevOps</h3>
-        <ul class="tags">
-          <li>Google Cloud Platform</li><li>BigQuery</li><li>Cloud Run</li>
-          <li>GitHub Actions</li><li>Docker</li>
-        </ul>
-      </article>
-
-      <article class="skill-card" data-spotlight data-anim="fade-up" data-delay="240">
-        <div class="skill-card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5v.1M7 16.5v.1"/></svg></div>
-        <h3>Backend &amp; Tools</h3>
-        <ul class="tags">
-          <li>FastAPI</li><li>Django</li><li>REST APIs</li>
-          <li>Git</li><li>Excel</li>
-        </ul>
-      </article>
+    <div class="stats" data-reveal>
+      <div class="stat"><span class="stat__v">~2 yrs</span><span class="stat__l">LLM systems in production</span></div>
+      <div class="stat"><span class="stat__v">10+</span><span class="stat__l">client accounts on my tools</span></div>
+      <div class="stat"><span class="stat__v">40</span><span class="stat__l">people trained to use them</span></div>
+      <div class="stat"><span class="stat__v">2</span><span class="stat__l">promotions in 19 months</span></div>
     </div>
   </div>
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience">
-  <div class="container">
-    <header class="section__head" data-anim="fade-up">
-      <span class="section__num">03</span>
-      <h2 class="section__title" data-split>Experience</h2>
-    </header>
-
-    <div class="timeline">
-      <span class="timeline__rail" aria-hidden="true"><span class="timeline__rail-fill" id="rail-fill"></span></span>
-
-      <ol class="timeline__list">
-      <li class="timeline__item" data-anim="fade-up">
-        <span class="timeline__marker" aria-hidden="true"></span>
-        <div class="timeline__body" data-spotlight>
-          <span class="timeline__date">Feb 2026 &ndash; Present</span>
-          <h3 class="timeline__role">Senior Associate, Data Scientist</h3>
-          <p class="timeline__org">Brainlabs Digital</p>
-          <ul class="timeline__points">
-            <li>Leading an agentic AI pipeline that automates end-to-end SEO organic optimisation,
-                compressing years of manual SEO team effort into months of fully automated analysis.</li>
-            <li>Architecting multi-agent workflows using LLM orchestration to handle real-world SEO
-                problem-solving at scale, enabling faster go-to-market for client campaigns.</li>
-            <li>Collaborating cross-functionally with SEO, data engineering and product teams to ship
-                production-ready agentic systems on GCP.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="timeline__item" data-anim="fade-up">
-        <span class="timeline__marker" aria-hidden="true"></span>
-        <div class="timeline__body" data-spotlight>
-          <span class="timeline__date">Feb 2025 &ndash; Feb 2026</span>
-          <h3 class="timeline__role">Associate, Data Scientist</h3>
-          <p class="timeline__org">Brainlabs Digital</p>
-          <ul class="timeline__points">
-            <li>Built an agentic, LangChain-based chatbot for automated report generation, reducing
-                manual reporting effort through context-aware, structured LLM outputs.</li>
-            <li>Delivered a Marketing Mix Modelling solution that gave clients full visibility and
-                control over media spend allocation across channels, directly informing budget strategy.</li>
-            <li>Built and validated Bayesian MMM models using MCMC methods, rigorously assessing
-                convergence via R-hat diagnostics across media channel coefficients, adstock and
-                saturation parameters.</li>
-            <li>Developed scalable data pipelines in BigQuery for ingesting, merging and deduplicating
-                large marketing datasets across multiple versioned data sources.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="timeline__item" data-anim="fade-up">
-        <span class="timeline__marker" aria-hidden="true"></span>
-        <div class="timeline__body" data-spotlight>
-          <span class="timeline__date">Aug 2024 &ndash; Oct 2024</span>
-          <h3 class="timeline__role">Data Science Intern</h3>
-          <p class="timeline__org">SlashMark</p>
-          <ul class="timeline__points">
-            <li>Built a hybrid music recommendation engine combining collaborative and content-based
-                filtering to generate personalised track suggestions.</li>
-            <li>Developed a Black Friday sales analysis project, identifying purchasing trends and
-                demand patterns to support promotional strategy.</li>
-          </ul>
-        </div>
-      </li>
-      </ol>
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Where I've worked</p>
+        <h2 class="h2">Experience</h2>
+      </div>
+      <p class="section__aside">Promoted twice in 19 months</p>
     </div>
+    <div class="exp" id="exp-list"></div>
+    <noscript><p class="fallback">Experience loads with JavaScript. The <a href="assets/Shashidhar_GJ_Resume.pdf">résumé PDF</a> has the full history.</p></noscript>
   </div>
 </section>
 
-<!-- ============ PROJECTS ============ -->
-<section class="section section--alt" id="projects">
-  <div class="container">
-    <header class="section__head" data-anim="fade-up">
-      <span class="section__num">04</span>
-      <h2 class="section__title" data-split>Projects</h2>
-    </header>
-
-    <!-- Rendered from data/projects.json by js/main.js -->
-    <div class="projects" id="projects-grid" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ============ EDUCATION ============ -->
-<section class="section" id="education">
-  <div class="container">
-    <header class="section__head" data-anim="fade-up">
-      <span class="section__num">05</span>
-      <h2 class="section__title" data-split>Education &amp; Certifications</h2>
-    </header>
-
-    <div class="edu">
-      <article class="edu-card" data-spotlight data-anim="fade-up">
-        <span class="edu-card__date">Graduated Oct 2024</span>
-        <h3>B.E. Artificial Intelligence &amp; Machine Learning</h3>
-        <p class="edu-card__org">Dayananda Sagar University, Bangalore</p>
-      </article>
-
-      <article class="edu-card" data-spotlight data-anim="fade-up" data-delay="100">
-        <span class="edu-card__date">Certifications</span>
-        <h3>AI Engineering</h3>
-        <p class="edu-card__org">IBM, via Coursera</p>
-        <hr>
-        <h3>LLM Engineering</h3>
-        <p class="edu-card__org">Udemy</p>
-      </article>
+<!-- ============ STACK + EDUCATION ============ -->
+<section class="section section--tint" id="stack">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Stack</p>
+        <h2 class="h2">What I work with</h2>
+      </div>
     </div>
+    <div class="skills" id="skills-grid"></div>
+
+    <p class="eyebrow eyebrow--spaced">Education</p>
+    <div id="edu-list"></div>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact">
-  <div class="container contact__inner">
-    <span class="section__num" data-anim="fade-up">06</span>
-    <h2 class="contact__title" data-split>Let's build something</h2>
+<section class="contact" id="contact">
+  <div class="hero__rings hero__rings--contact" aria-hidden="true"></div>
+  <div class="wrap contact__inner">
+    <p class="eyebrow eyebrow--center" data-reveal>Contact</p>
+    <h2 class="contact__title" data-reveal>Let's build <span class="pixel">something.</span></h2>
+    <p class="contact__lede" data-reveal>Happy to talk about LLM pipelines, RAG, agents or anything data science. Email is the fastest way to reach me.</p>
 
-    <p class="contact__copy" data-anim="fade-up" data-delay="120">
-      I am always happy to talk about agentic AI, LLM engineering or anything data science.
-      The fastest way to reach me is email.
-    </p>
-
-    <a href="mailto:shashidhar1817@gmail.com" class="btn btn--primary btn--lg" data-magnetic data-anim="fade-up" data-delay="200">
-      shashidhar1817@gmail.com
-      <svg viewBox="0 0 24 24" class="btn__icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-
-    <div class="contact__socials" data-anim="fade-up" data-delay="280">
-      <a href="https://linkedin.com/in/shashidhar-g-j" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/ShashidharJGowda" target="_blank" rel="noopener">GitHub</a>
-      <a href="assets/Shashidhar_GJ_Resume.pdf" download>Résumé</a>
+    <div class="contact__actions" data-reveal>
+      <button type="button" class="btn btn--ink btn--lg" id="copy-email" data-email="shashidhargj1312@gmail.com">
+        <svg class="i i--copy"><use href="#i-copy"/></svg>
+        <svg class="i i--check"><use href="#i-check"/></svg>
+        <span>shashidhargj1312@gmail.com</span>
+      </button>
+      <a href="mailto:shashidhargj1312@gmail.com" class="btn btn--outline btn--lg"><svg class="i"><use href="#i-mail"/></svg> Write an email</a>
     </div>
+
+    <ul class="contact__links" data-reveal>
+      <li><a href="https://www.linkedin.com/in/shashidhar-g-j-785320321" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+      <li><a href="https://github.com/ShashidharGJ" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> GitHub</a></li>
+      <li><a href="assets/Shashidhar_GJ_Resume.pdf" download><svg class="i"><use href="#i-down"/></svg> Résumé</a></li>
+    </ul>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <p>&copy; <span id="year"></span> Shashidhar G J</p>
-    <p>Bangalore, India</p>
+  <div class="wrap footer__inner">
+    <span>© <span id="year">2026</span> Shashidhar G J · Bangalore, India</span>
+    <span>Set in Overused Grotesk, IBM Plex Mono and Departure Mono</span>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<div class="clock" aria-hidden="true"><i></i>Bangalore · <span id="clock">--:--</span> IST</div>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer__panel" id="drawer-panel"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>

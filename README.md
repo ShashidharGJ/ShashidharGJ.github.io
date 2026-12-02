@@ -1,9 +1,9 @@
-# Shashidhar G J — Portfolio
+# Shashidhar G J · Portfolio
 
 Personal portfolio site. Plain HTML, CSS and JavaScript with no build step, no dependencies
 and no framework. Hosted free on GitHub Pages.
 
-**Live:** https://shashidharjgowda.github.io
+**Live:** https://shashidhargj.github.io
 
 ---
 
@@ -11,76 +11,67 @@ and no framework. Hosted free on GitHub Pages.
 
 ```
 .
-├── index.html                  All page content (hero, about, skills, experience, education)
-├── css/style.css               Single stylesheet, dark + light theme via CSS variables
-├── js/main.js                  Theme toggle, mobile nav, scroll spy, project rendering
+├── index.html                  Page copy: hero, how I work, contact, top strip, meta tags
+├── css/style.css               Single stylesheet, light theme by default plus a dark theme
+├── js/main.js                  Renders the JSON, draws project cover art, drawer, theme, nav
 ├── data/
-│   ├── projects.json           ← Add your projects here
-│   └── projects.example.json   Reference showing every available field
+│   ├── resume.json             ← Experience, skills, education, certifications
+│   ├── projects.json           ← Project cards and project panels
+│   └── projects.example.json   Reference showing every project field
 ├── assets/
+│   ├── Shashidhar_GJ_Resume.pdf   Résumé behind every download button
+│   ├── og.png                  1200 × 630 link preview image
 │   ├── favicon.svg
-│   ├── Shashidhar_GJ_Resume.pdf   ← Drop your résumé here for the download buttons
-│   └── img/                    Project screenshots
+│   └── fonts/                  Overused Grotesk, IBM Plex Mono, Departure Mono (SIL OFL, licences included)
 ├── .nojekyll                   Stops GitHub Pages running Jekyll on the folder
 └── .gitignore
 ```
 
 ---
 
-## Adding a project
+## When the résumé changes
 
-Open `data/projects.json` and add one object to the array. Only `title` and `description`
-are required, everything else is optional and the card adapts to what is present.
+1. Replace `assets/Shashidhar_GJ_Resume.pdf` (keep the file name so the buttons keep working).
+2. Update `data/resume.json`: jobs, role titles, dates, bullet points, skills and education.
+   Numbers in experience bullets (207, ~12M, 0.96, 10+) are bolded automatically.
+   Each skill group can set an optional `icon` (`spark`, `cloud`, `curve`, `db`) and `color`
+   (any card palette name, see below) for its cell in the Stack grid.
+3. Update or add a project in `data/projects.json` if the new résumé has one.
+4. Check the hand-written copy in `index.html` still matches: the hero line, the "Now" pill,
+   the top strip, the floating hero cards, the "How I work" steps and the stats row.
 
-```json
-[
-  {
-    "title": "Agentic SEO Analyser",
-    "description": "Multi-agent LangChain pipeline that audits a site and drafts optimisation actions.",
-    "tech": ["Python", "LangChain", "FastAPI", "BigQuery"],
-    "org": "Personal project",
-    "period": "2026",
-    "image": "assets/img/seo-analyser.png",
-    "repo": "https://github.com/ShashidharJGowda/agentic-seo",
-    "demo": "https://agentic-seo.example.com",
-    "featured": true
-  }
-]
-```
+---
 
-| Field | Required | Notes |
-|---|---|---|
-| `title` | yes | Card heading |
-| `description` | yes | One or two sentences |
-| `tech` | no | Array of strings, rendered as tags |
-| `org` | no | Where it was built, shown in a small meta line |
-| `period` | no | Dates, shown next to `org` |
-| `image` | no | Path to a screenshot in `assets/img/`. 16:9 crops look best. Cards without one get an accent bar |
-| `repo` | no | Adds a "Code" link |
-| `demo` | no | Adds a "Live demo" link |
-| `featured` | no | `true` sorts the card first and adds a highlighted border |
+## Project fields
 
-Work projects that are proprietary simply omit `repo` and `demo`, and the card renders
-without any links.
+Open `data/projects.json` and add one object to the array. Only `id` and `title` are
+required. See `data/projects.example.json` for a full entry.
 
-Projects marked `featured` are shown first. Everything else keeps the order in the file.
-While the array is empty, the section shows a tidy "coming soon" state rather than a gap.
+| Field | Notes |
+|---|---|
+| `id` | Short unique slug. Used in links: `#project-<id>` opens that project |
+| `title` | Card and panel heading |
+| `tagline` | One sentence at the top of the project panel |
+| `org`, `period` | Shown in the card meta line. `Brainlabs Digital` is shortened to `Brainlabs` on cards |
+| `group` | `work` or `personal`. Drives the filter buttons |
+| `status` | `live` (In production), `shipped` or `building` |
+| `color` | Card palette: `sage`, `sky`, `lilac`, `butter`, `graphite`, `terminal`, `rose`, `peach`, `teal` |
+| `cover` | Cover art: `checks`, `fanin`, `retrieval`, `tiles`, `tree`, `sql`, `posterior`, `chat`, `causal` |
+| `highlights` | Three short `+` lines on the card |
+| `metrics` | `{ "value", "label", "short" }`. The first two go in the card chip (using `short` if given); all of them show in the panel |
+| `details` | Full sentences for the "How it works" list in the panel |
+| `stack` | Tool chips in the panel |
+| `repo`, `demo` | Optional links in the panel. Leave out for proprietary work |
+| `featured` | `true` sorts the card first |
 
-Then publish:
-
-```bash
-git add data/projects.json assets/img/
-git commit -m "Add project: Agentic SEO Analyser"
-git push
-```
-
-The site rebuilds automatically in about one minute.
+Cover art is drawn in `js/main.js` (the `covers` object). Each design is seeded by the
+project id, so it looks the same on every visit. To add a new design, add a function there.
 
 ---
 
 ## Running it locally
 
-`data/projects.json` is loaded with `fetch`, which browsers block on `file://` URLs.
+The JSON files are loaded with `fetch`, which browsers block on `file://` URLs.
 Serve the folder over HTTP instead of double-clicking `index.html`:
 
 ```bash
@@ -91,20 +82,16 @@ Then open http://localhost:8000
 
 ---
 
-## Editing content
+## Design notes
 
-| What | Where |
-|---|---|
-| Name, role, pitch, contact links | `index.html`, `<section class="hero">` |
-| About paragraphs and stat tiles | `index.html`, `#about` |
-| Skill groups and tags | `index.html`, `#skills` |
-| Jobs and bullet points | `index.html`, `#experience` timeline |
-| Degree and certifications | `index.html`, `#education` |
-| Accent colour | `css/style.css`, `--accent` in `:root` |
+- Light theme is the default. The toggle saves the choice in `localStorage`.
+- Type: Overused Grotesk for text, IBM Plex Mono for labels, Departure Mono for the pixel accent words.
+- Motion respects `prefers-reduced-motion`: typing, floating cards, marquee and reveals all switch off.
+- Tool logos come from [Simple Icons](https://simpleicons.org) (CC0), inlined as an SVG sprite in `index.html`.
 
 ---
 
 ## Deployment
 
 GitHub Pages serves the `main` branch root directory. Any push to `main` republishes the
-site. Settings live under **Settings → Pages** in the repository.
+site in about a minute. Settings live under **Settings → Pages** in the repository.

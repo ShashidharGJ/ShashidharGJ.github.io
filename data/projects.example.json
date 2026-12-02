@@ -1,18 +1,39 @@
 [
   {
+    "id": "my-project",
     "title": "Name of the project",
-    "description": "One or two sentences on what it does and the outcome it produced.",
-    "tech": ["Python", "LangChain", "BigQuery"],
-    "org": "Where you built it, e.g. Brainlabs Digital or Personal project",
-    "period": "2025 – Present",
-    "image": "assets/img/my-project.png",
-    "repo": "https://github.com/ShashidharJGowda/my-project",
+    "tagline": "One sentence on what it does and why it matters. Shown at the top of the project panel.",
+    "org": "Brainlabs Digital",
+    "period": "2026 – Present",
+    "group": "work",
+    "status": "live",
+    "color": "sky",
+    "cover": "fanin",
+    "highlights": [
+      "Three short lines for the card",
+      "Each one under about 40 characters",
+      "Lead with the number if there is one"
+    ],
+    "metrics": [
+      { "value": "400k", "label": "pages per site", "short": "pages" },
+      { "value": "~10", "label": "days end to end" }
+    ],
+    "details": [
+      "Full sentences for the project panel. Copy these from the résumé bullet points.",
+      "One idea per item."
+    ],
+    "stack": ["Python", "LangChain", "BigQuery"],
+    "repo": "https://github.com/ShashidharGJ/my-project",
     "demo": "https://my-project-demo.example.com",
     "featured": true
   },
   {
+    "id": "minimal-project",
     "title": "A minimal project entry",
-    "description": "Only title and description are required. Leave out any field you do not have and the card adapts. Cards without an image get an accent bar instead of a screenshot.",
-    "tech": ["SQL", "FastAPI"]
+    "tagline": "Only id and title are required. Leave out anything you do not have and the card adapts.",
+    "group": "personal",
+    "status": "building",
+    "color": "terminal",
+    "cover": "sql"
   }
 ]
