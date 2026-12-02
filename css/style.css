@@ -259,37 +259,6 @@ h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
 .link-u .i { width: 17px; height: 17px; color: var(--fg2); }
 .link-u:hover { background-size: 0 1px; background-position: 100% 100%; }
 
-/* ---------- Top strip ---------- */
-.strip {
-  position: relative; z-index: 60;
-  background: #000; color: #fff;
-  font-size: 13.5px;
-}
-.strip[hidden] { display: none; }
-.strip__inner {
-  min-height: 40px; padding: 8px 48px;
-  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
-}
-.strip strong { font-weight: 550; }
-.strip__sub { color: rgb(255 255 255 / .62); }
-.strip__cta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgb(255 255 255 / .86); }
-.strip__cta .i { width: 14px; height: 14px; transition: transform .2s var(--ease); }
-.strip__cta:hover { color: #fff; }
-.strip__cta:hover .i { transform: translateX(3px); }
-.strip__close {
-  position: absolute; right: 12px; top: 50%; translate: 0 -50%;
-  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px;
-  color: rgb(255 255 255 / .7);
-}
-.strip__close:hover { color: #fff; background: rgb(255 255 255 / .1); }
-@media (max-width: 760px) {
-  .strip__inner { padding: 8px 44px 8px 14px; gap: 10px; justify-content: flex-start; flex-wrap: nowrap; }
-  .strip__sub, .strip__cta-label { display: none; }
-  .strip strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .strip__cta { margin-left: auto; }
-  .strip__cta .i { width: 16px; height: 16px; }
-}
-.strip__close .i { width: 15px; height: 15px; }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -348,7 +317,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
 .hero {
   position: relative;
   padding-block: clamp(84px, 11vw, 150px) clamp(96px, 12vw, 170px);
-  min-height: min(880px, calc(100svh - 104px));
+  min-height: min(880px, calc(100svh - 64px));
   display: flex; flex-direction: column; justify-content: center;
 }
 .hero__rings {
@@ -874,7 +843,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
 
 /* ---------- Print ---------- */
 @media print {
-  .strip, .nav, .hero__float, .clock, .marquee, .filters, .toast { display: none !important; }
+  .nav, .hero__float, .clock, .marquee, .filters, .toast { display: none !important; }
   .section--tint { background: none; }
   .js [data-reveal] { opacity: 1; translate: none; }
 }

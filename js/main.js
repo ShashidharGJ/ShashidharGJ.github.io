@@ -37,15 +37,6 @@
     syncThemeUI();
   });
 
-  /* =========================================================
-     TOP STRIP
-     ========================================================= */
-  const strip = $('#strip');
-  try { if (sessionStorage.getItem('strip-closed') === '1') strip.hidden = true; } catch (e) {}
-  $('#strip-close').addEventListener('click', () => {
-    strip.hidden = true;
-    try { sessionStorage.setItem('strip-closed', '1'); } catch (e) {}
-  });
 
   /* =========================================================
      NAV: mobile menu, scrolled state, scroll spy
@@ -530,7 +521,7 @@
     if (step) openProject(projects[(current + Number(step.dataset.step) + projects.length) % projects.length].id);
   });
 
-  /* Any [data-open] on the page opens a project, including the top strip. */
+  /* Any [data-open] on the page opens a project. */
   let pendingOpen = null;
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open]');
