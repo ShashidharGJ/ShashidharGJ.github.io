@@ -95,3 +95,8 @@ Then open http://localhost:8000
 
 GitHub Pages serves the `main` branch root directory. Any push to `main` republishes the
 site in about a minute. Settings live under **Settings → Pages** in the repository.
+
+GitHub Pages tells browsers to cache files for 10 minutes. When you change `css/style.css`
+or `js/main.js`, change the `?v=` date on their two links in `index.html` as well. Otherwise
+a browser can load the new HTML with the old CSS or JS and break the page until its cache
+expires.
