@@ -323,6 +323,85 @@
     "repo": "https://github.com/ShashidharGJ/bigquery-agent"
   },
   {
+    "id": "rag-arena",
+    "title": "rag-arena",
+    "tagline": "A dozen RAG techniques behind one interface and one honest leaderboard: which retrieval and generation strategies actually help on multi-hop questions, what they cost, and when to use each.",
+    "org": "Open source",
+    "period": "Mar 2026",
+    "group": "personal",
+    "theme": "rag",
+    "status": "shipped",
+    "color": "sage",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "96.2%",
+        "label": "both gold passages in the top 10 with graph expansion (hybrid alone: 87.4%), 500 HotpotQA questions",
+        "short": "Both@10"
+      },
+      {
+        "value": "101",
+        "label": "tests",
+        "short": "tests"
+      }
+    ],
+    "details": [
+      "BM25, dense, RRF hybrid, cross-encoder rerank, MMR, sentence-window and small-to-big chunking, contextual headers and graph expansion, plus LLM-assisted HyDE, multi-query, corrective and iterative RAG.",
+      "Benchmarked on 500 HotpotQA multi-hop questions over a pooled 4,921-passage corpus on a laptop CPU. Graph expansion gives the biggest lift with no LLM call; MMR hurts multi-hop because the second passage looks redundant.",
+      "A Streamlit arena compares strategies side by side on the same question, and the answer step is scored for exact match, F1 and citation precision."
+    ],
+    "stack": [
+      "Python",
+      "fastembed",
+      "BM25",
+      "Cross-encoder",
+      "Streamlit",
+      "Groq",
+      "HotpotQA",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/rag-arena"
+  },
+  {
+    "id": "pocket-extract",
+    "title": "pocket-extract",
+    "tagline": "Fine-tune a 0.5B model with LoRA on a laptop to turn messy customer messages into validated JSON, measured against zero-shot, few-shot and gpt-oss on Groq for accuracy, latency and cost.",
+    "org": "Open source",
+    "period": "May 2026",
+    "group": "personal",
+    "theme": "fine-tuning",
+    "status": "shipped",
+    "color": "rose",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "48%",
+        "label": "messages with all 7 fields right after LoRA (zero-shot: 4%), 75 hand-written test messages",
+        "short": "exact match"
+      },
+      {
+        "value": "13 min",
+        "label": "LoRA training on an M4 laptop, 35 MB adapter",
+        "short": "to train"
+      }
+    ],
+    "details": [
+      "LoRA on Qwen2.5-0.5B-Instruct with MLX: rank 16, 8.8M trainable parameters (1.78%), prompt tokens masked from the loss, 7.35 GB peak memory.",
+      "Synthetic training data split by template family so the test set is genuinely unseen, plus 75 hand-written messages. Outputs are validated against a schema and broken JSON is repaired.",
+      "An honest comparison: gpt-oss-20b on Groq still wins on the four factual fields (90.7% vs 65.3%). LoRA's edge comes from learning the labelling conventions for urgency, sentiment and language."
+    ],
+    "stack": [
+      "Python",
+      "MLX",
+      "LoRA",
+      "Qwen2.5",
+      "Hugging Face",
+      "Groq",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/pocket-extract"
+  },
+  {
     "id": "sqlgate-mcp",
     "title": "sqlgate-mcp",
     "tagline": "An MCP server that gives Claude, Cursor or any MCP client read-only SQL access to a database, with every query checked before it runs.",

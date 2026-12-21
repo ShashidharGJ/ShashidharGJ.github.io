@@ -94,6 +94,7 @@
         "RAG",
         "Hybrid retrieval (BM25 + FAISS)",
         "Embeddings",
+        "Fine-tuning (LoRA, MLX)",
         "Agentic workflows",
         "Gemini",
         "OpenAI API",
