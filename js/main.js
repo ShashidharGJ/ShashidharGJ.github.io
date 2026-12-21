@@ -13,6 +13,19 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
+  /* Dates. Jobs and projects can carry `start` / `end` (YYYY-MM-DD) so the page
+     changes on its own: before `start` a role shows as upcoming, after `end`
+     "Present" becomes the end month. In the HTML, [data-from] shows from that
+     date and [data-until] hides from that date. */
+  const TODAY = new Date().toLocaleDateString('en-CA');
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = iso => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+  const isUpcoming = x => !!x.start && TODAY < x.start;
+  const hasEnded = x => !!x.end && TODAY > x.end;
+  const periodOf = x => (isUpcoming(x) ? `From ${monthLabel(x.start)}` : hasEnded(x) && x.period ? x.period.replace('Present', monthLabel(x.end)) : (x.period || ''));
+  $$('[data-from]').forEach(el => { el.hidden = TODAY < el.dataset.from; });
+  $$('[data-until]').forEach(el => { el.hidden = TODAY >= el.dataset.until; });
+
   const esc = (s = '') => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
@@ -197,6 +210,22 @@
   };
 
   const covers = {
+    /* Open-source repos: owner/name, a CI line and a contribution-style grid. */
+    repo(seed) {
+      const r = seeded(seed); const name = String(seed); const ink = '#1d1d1d';
+      let cells = '';
+      for (let row = 0; row < 7; row++) for (let col = 0; col < 22; col++) {
+        const v = r();
+        if (v < 0.62) cells += `<rect x="${14 + col * 9.6}" y="${176 + row * 9.6}" width="8" height="8" rx="1.6" fill="${ink}" opacity="${(0.08 + v * 0.9).toFixed(2)}"/>`;
+      }
+      const fs = name.length > 12 ? 24 : name.length > 9 ? 28 : 34;
+      return frame('#f3f0e8', `
+        <text x="18" y="38" ${MONO} font-size="9" letter-spacing="1.6" fill="rgba(0,0,0,.55)">SHASHIDHARGJ /</text>
+        <text x="18" y="82" ${SANS} font-weight="600" font-size="${fs}" letter-spacing="-1.2" fill="${ink}">${esc(name)}</text>
+        <text x="18" y="112" ${MONO} font-size="9.5" fill="#1f9d5c">✓ tests passing · MIT</text>
+        <rect x="18" y="128" width="118" height="1" fill="rgba(0,0,0,.2)"/>
+        ${cells}`);
+    },
     /* 207 checks = a 23 x 9 grid; a few fail, a few need review. */
     checks(seed) {
       const r = seeded(seed); const ink = '#25301a';
@@ -409,7 +438,7 @@
   const cardHTML = (p, i) => `
     <article class="card" data-color="${esc(p.color || 'sage')}" data-group="${esc(p.group || 'work')}" id="project-${esc(p.id)}" style="--i:${Math.min(i, 8) * 60}ms">
       <div class="cover"><div class="cover__face">${drawCover(p.cover, p.id)}</div></div>
-      <div class="card__meta">${statusTag(p.status)}<span class="card__org">${esc(shortOrg(p.org || ''))}${p.period ? ` · ${esc(p.period)}` : ''}</span></div>
+      <div class="card__meta">${statusTag(p.status)}<span class="card__org">${esc(shortOrg(p.org || ''))}${periodOf(p) ? ` · ${esc(periodOf(p))}` : ''}</span></div>
       <h3 class="card__title">${esc(p.title)}</h3>
       ${p.highlights && p.highlights.length ? `<ul class="card__list">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : `<p class="card__list">${esc(p.tagline || '')}</p>`}
       ${chipFor(p) ? `<p class="card__chip">${chipFor(p)}</p>` : ''}
@@ -419,31 +448,79 @@
       </div>
     </article>`;
 
+  /* Open-source projects get a compact repo card; the theme drives the filter chips. */
+  const THEMES = { agents: 'Agents', rag: 'RAG', guardrails: 'Guardrails', evals: 'Evals & testing', data: 'Data', 'fine-tuning': 'Fine-tuning' };
+
+  const repoCardHTML = (p, i) => `
+    <article class="repo" data-color="${esc(p.color || 'sage')}" data-group="${esc(p.group || 'personal')}" data-topic="${esc(p.theme || '')}" id="project-${esc(p.id)}" style="--i:${Math.min(i, 8) * 60}ms">
+      <div class="repo__top">
+        <span class="repo__theme"><i aria-hidden="true"></i>${esc(THEMES[p.theme] || 'Project')}</span>
+        <span class="repo__when">${p.status === 'building' ? 'Building' : esc(p.period || '')}</span>
+      </div>
+      <h3 class="repo__title">${p.repo ? '<span class="repo__owner">ShashidharGJ/</span>' : ''}${esc(p.title)}</h3>
+      ${p.tagline ? `<p class="repo__desc">${esc(p.tagline)}</p>` : ''}
+      ${chipFor(p) ? `<p class="repo__chip">${chipFor(p)}</p>` : ''}
+      <div class="repo__foot">
+        <button type="button" class="repo__open" data-open="${esc(p.id)}" aria-haspopup="dialog">Details<span class="sr">: ${esc(p.title)}</span>${icon('i-arrow')}</button>
+        ${p.repo ? `<a class="repo__gh" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon('i-github')}<span>GitHub</span><span class="sr"> (${esc(p.title)})</span></a>` : statusTag(p.status)}
+      </div>
+    </article>`;
+
+  let view = 'work';
+  let theme = 'all';
+
+  const applyView = (animate = true) => {
+    const sw = $('#filters');
+    sw.dataset.view = view;
+    $$('button[data-filter]', sw).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === view)));
+    $$('[data-note]').forEach(n => { n.hidden = n.dataset.note !== view; });
+    $('#themes').hidden = view !== 'personal';
+    let n = 0;
+    $$('.card, .repo', grid).forEach(c => {
+      const show = c.dataset.group === view && (view !== 'personal' || theme === 'all' || c.dataset.topic === theme);
+      c.classList.toggle('is-hidden', !show);
+      c.classList.remove('is-entering');
+      if (show && animate && !reduced) { c.style.setProperty('--i', `${Math.min(n++, 8) * 50}ms`); void c.offsetWidth; c.classList.add('is-entering'); }
+    });
+  };
+
+  const renderThemes = () => {
+    const counts = {};
+    projects.filter(p => p.group === 'personal').forEach(p => { counts[p.theme] = (counts[p.theme] || 0) + 1; });
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    $('#themes').innerHTML = [`<button type="button" data-topic="all" aria-pressed="true">All <span>${total}</span></button>`]
+      .concat(Object.keys(THEMES).filter(k => counts[k]).map(k => `<button type="button" data-topic="${k}" aria-pressed="false">${THEMES[k]} <span>${counts[k]}</span></button>`))
+      .join('');
+  };
+
   const renderProjects = () => {
     if (!projects.length) {
       grid.innerHTML = '<p class="fallback">Projects are on their way. The <a href="assets/Shashidhar_GJ_Resume.pdf">résumé PDF</a> has the full list for now.</p>';
       return;
     }
-    grid.innerHTML = projects.map(cardHTML).join('');
-    const counts = { all: projects.length, work: 0, personal: 0 };
+    grid.innerHTML = projects.map((p, i) => (p.group === 'personal' ? repoCardHTML : cardHTML)(p, i)).join('');
+    const counts = { work: 0, personal: 0 };
     projects.forEach(p => { counts[p.group || 'work'] = (counts[p.group || 'work'] || 0) + 1; });
     $$('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count] || 0; });
-    $$('#filters button').forEach(b => { if (!counts[b.dataset.filter]) b.hidden = true; });
-    if (!reduced) $$('.card', grid).forEach(c => c.classList.add('is-entering'));
+    if (!counts.work || location.hash === '#open-source') view = 'personal';
+    renderThemes();
+    applyView(true);
   };
 
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('button[data-filter]');
+    if (!b || b.dataset.filter === view) return;
+    view = b.dataset.filter;
+    applyView();
+    if (!drawer || !drawer.open) history.replaceState(null, '', view === 'personal' ? '#open-source' : '#work');
+  });
+
+  $('#themes').addEventListener('click', e => {
+    const b = e.target.closest('button[data-topic]');
     if (!b) return;
-    const f = b.dataset.filter;
-    $$('#filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    let n = 0;
-    $$('.card', grid).forEach(c => {
-      const show = f === 'all' || c.dataset.group === f;
-      c.classList.toggle('is-hidden', !show);
-      c.classList.remove('is-entering');
-      if (show && !reduced) { c.style.setProperty('--i', `${Math.min(n++, 8) * 50}ms`); void c.offsetWidth; c.classList.add('is-entering'); }
-    });
+    theme = b.dataset.topic;
+    $$('#themes button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    applyView();
   });
 
   /* =========================================================
@@ -454,30 +531,34 @@
   let current = -1;
   let lastFocus = null;
 
-  const drawerHTML = (p, i) => {
-    const prev = projects[(i - 1 + projects.length) % projects.length];
-    const next = projects[(i + 1) % projects.length];
+  const poolOf = p => projects.filter(x => (x.group || 'work') === (p.group || 'work'));
+
+  const drawerHTML = (p) => {
+    const pool = poolOf(p);
+    const j = pool.indexOf(p);
+    const prev = pool[(j - 1 + pool.length) % pool.length];
+    const next = pool[(j + 1) % pool.length];
     const links = [
       p.demo ? `<a class="btn btn--ink btn--sm" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ${icon('i-ext')}</a>` : '',
       p.repo ? `<a class="btn btn--outline btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon('i-github')} Code</a>` : '',
     ].join('');
     return `
       <div class="drawer__bar">
-        <p class="eyebrow">Project ${String(i + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}</p>
+        <p class="eyebrow">${p.group === 'personal' ? 'Open source' : 'Brainlabs'} · ${String(j + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}</p>
         <button type="button" class="icon-btn" data-close aria-label="Close project">${icon('i-x')}</button>
       </div>
       <div class="drawer__hero" data-color="${esc(p.color || 'sage')}">
         <div class="cover"><div class="cover__face">${drawCover(p.cover, p.id)}</div></div>
       </div>
       <div class="drawer__body">
-        <div class="drawer__meta">${statusTag(p.status)}<span>${esc(p.org || '')}${p.period ? ` · ${esc(p.period)}` : ''}</span></div>
+        <div class="drawer__meta">${statusTag(p.status)}<span>${esc(p.org || '')}${periodOf(p) ? ` · ${esc(periodOf(p))}` : ''}</span></div>
         <h2 class="drawer__title" id="drawer-title">${esc(p.title)}</h2>
         ${p.tagline ? `<p class="drawer__lede">${esc(p.tagline)}</p>` : ''}
         ${p.metrics && p.metrics.length ? `<div class="metrics">${p.metrics.map(m => `<div class="metric"><span class="metric__v">${esc(m.value)}</span><span class="metric__l">${esc(m.label)}</span></div>`).join('')}</div>` : ''}
         ${p.details && p.details.length ? `<h3 class="eyebrow drawer__h">How it works</h3><ul class="drawer__list">${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
         ${p.stack && p.stack.length ? `<h3 class="eyebrow drawer__h">Stack</h3><ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
         ${links ? `<div class="drawer__links">${links}</div>` : ''}
-        ${projects.length > 1 ? `<nav class="drawer__nav" aria-label="More projects">
+        ${pool.length > 1 ? `<nav class="drawer__nav" aria-label="More projects">
           <button type="button" data-step="-1">${icon('i-arrow-l')}<span>${esc(prev.title)}</span></button>
           <button type="button" data-step="1"><span>${esc(next.title)}</span>${icon('i-arrow')}</button>
         </nav>` : ''}
@@ -488,7 +569,8 @@
     const i = projects.findIndex(p => p.id === id);
     if (i < 0) return;
     current = i;
-    panel.innerHTML = drawerHTML(projects[i], i);
+    if ((projects[i].group || 'work') !== view) { view = projects[i].group || 'work'; theme = 'all'; renderThemes(); applyView(false); }
+    panel.innerHTML = drawerHTML(projects[i]);
     drawer.scrollTop = 0;
     if (!drawer.open) {
       lastFocus = document.activeElement;
@@ -518,7 +600,11 @@
     if (e.target === drawer) { closeDrawer(); return; }
     if (e.target.closest('[data-close]')) { closeDrawer(); return; }
     const step = e.target.closest('[data-step]');
-    if (step) openProject(projects[(current + Number(step.dataset.step) + projects.length) % projects.length].id);
+    if (step) {
+      const pool = poolOf(projects[current]);
+      const j = pool.indexOf(projects[current]);
+      openProject(pool[(j + Number(step.dataset.step) + pool.length) % pool.length].id);
+    }
   });
 
   /* Any [data-open] on the page opens a project. */
@@ -537,29 +623,58 @@
   /* Bold the figures in a bullet (207, ~12M, 0.96, 60x, 10+) without touching names like GA4 or V2. */
   const boldFigures = s => esc(s).replace(/(^|[^\w.])(~?\d[\d,.]*(?:k|M|x|\+)?)(?!\w)/g, '$1<b>$2</b>');
 
+  const projectTitle = id => (projects.find(p => p.id === id) || {}).title;
+
   const renderExperience = list => {
+    /* Jobs that haven't started yet stay off the page until their start date. */
+    list = list.filter(co => !isUpcoming(co));
     $('#exp-list').innerHTML = list.map(co => {
-      const roles = co.roles || [];
+      const roles = (co.roles || []).filter(r => !isUpcoming(r));
+      const path = roles.length > 1
+        ? `<ol class="co__path" aria-label="Role progression">${roles.slice().reverse().map(r => `<li><span>${esc(r.short || r.title.split(',')[0])}</span></li>`).join('')}</ol>`
+        : '';
       return `
-      <article class="co" data-reveal>
+      <article class="co${isUpcoming(co) ? ' co--upcoming' : ''}" data-reveal>
         <header class="co__head">
-          <div><h3 class="co__name">${esc(co.company)}</h3>${co.location ? `<p class="co__loc">${esc(co.location)}</p>` : ''}</div>
-          <p class="co__period">${esc(co.period || '')}</p>
+          <div><h3 class="co__name">${esc(co.company)}</h3>${co.location ? `<p class="co__loc">${esc(co.location)}</p>` : ''}${path}</div>
+          <p class="co__period">${esc(periodOf(co))}</p>
         </header>
         <div class="co__roles${roles.length < 2 ? ' co__roles--single' : ''}">
-          ${roles.map((r, i) => `
-          <details class="role${r.current ? ' role--current' : ''}"${i === 0 ? ' open' : ''}>
-            <summary>
+          ${roles.map((r, i) => {
+            const upcoming = isUpcoming(r);
+            const current = !!r.current && !upcoming && !hasEnded(r) && !hasEnded(co);
+            const bullets = r.bullets || [];
+            const links = (r.projects || []).filter(projectTitle);
+            const tag = upcoming ? ` <span class="tag tag--next">Starting ${esc(monthLabel(r.start))}</span>` : current ? ' <span class="tag tag--now">Current</span>' : '';
+            const count = bullets.length ? `<span class="role__count">${bullets.length} highlight${bullets.length === 1 ? '' : 's'}</span>` : '';
+            const summary = `
               <span class="role__dot" aria-hidden="true"></span>
-              <span class="role__title">${esc(r.title)}${r.current ? ' <span class="tag tag--now">Current</span>' : ''}<span class="role__count">${(r.bullets || []).length} highlight${(r.bullets || []).length === 1 ? '' : 's'}</span></span>
-              <span class="role__period">${esc(r.period || '')}</span>
-              <span class="role__toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="role__list">${(r.bullets || []).map(b => `<li>${boldFigures(b)}</li>`).join('')}</ul>
-          </details>`).join('')}
+              <span class="role__title">${esc(r.title)}${tag}${count}</span>
+              <span class="role__period">${esc(periodOf(r))}</span>`;
+            const cls = `role${current ? ' role--current' : ''}${upcoming ? ' role--upcoming' : ''}`;
+            if (!bullets.length && !links.length) return `<div class="${cls} role--static"><div class="role__row">${summary}<span></span></div></div>`;
+            return `
+          <details class="${cls}"${i === 0 || current ? ' open' : ''}>
+            <summary>${summary}<span class="role__toggle" aria-hidden="true"></span></summary>
+            ${bullets.length ? `<ul class="role__list">${bullets.map(b => `<li>${boldFigures(b)}</li>`).join('')}</ul>` : ''}
+            ${links.length ? `<div class="role__projects"><span class="role__ph">Built in this role</span>${links.map(id => `<a class="role__proj" href="#project-${esc(id)}" data-open="${esc(id)}">${esc(projectTitle(id))}${icon('i-arrow')}</a>`).join('')}</div>` : ''}
+          </details>`;
+          }).join('')}
         </div>
       </article>`;
     }).join('');
+
+    /* Keep the structured data in step with whichever role is current today. */
+    const now = list.map(co => ({ co, r: (co.roles || []).find(r => r.current && !isUpcoming(r) && !hasEnded(r) && !hasEnded(co)) })).find(x => x.r);
+    const ld = $('script[type="application/ld+json"]');
+    if (now && ld) {
+      try {
+        const data = JSON.parse(ld.textContent);
+        data.jobTitle = now.r.title;
+        data.worksFor = { '@type': 'Organization', name: now.co.company };
+        ld.textContent = JSON.stringify(data, null, 2);
+      } catch (e) { /* leave the static block as is */ }
+    }
   };
 
   /* Each skill group gets an icon cell. `icon` and `color` are optional in resume.json;
@@ -572,12 +687,13 @@
       const ic = SKILL_ICONS.includes(g.icon) ? g.icon : SKILL_ICONS[i % SKILL_ICONS.length];
       const col = g.color || SKILL_COLORS[i % SKILL_COLORS.length];
       return `
-      <div class="skill" data-reveal>
-        <div class="skill__icon" data-color="${esc(col)}" aria-hidden="true">${icon(`i-${ic}`)}</div>
-        <div class="skill__body">
-          <div class="skill__head"><h3>${esc(g.group)}</h3><span class="skill__n">${String(items.length).padStart(2, '0')}</span></div>
-          <ul class="chips">${items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="skill" data-reveal data-color="${esc(col)}">
+        <div class="skill__head">
+          <span class="skill__icon" aria-hidden="true">${icon(`i-${ic}`)}</span>
+          <div class="skill__titles"><h3>${esc(g.group)}</h3>${g.note ? `<p class="skill__note">${esc(g.note)}</p>` : ''}</div>
+          <span class="skill__n">${String(items.length).padStart(2, '0')}</span>
         </div>
+        <ul class="chips">${items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       </div>`;
     }).join('');
   };
@@ -607,11 +723,12 @@
      ========================================================= */
   const getJSON = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
 
-  getJSON('data/projects.json')
+  const projectsReady = getJSON('data/projects.json')
     .then(list => {
       projects = (Array.isArray(list) ? list : []).filter(p => p && p.id && p.title);
       projects.sort((a, b) => (b.featured === true) - (a.featured === true));
       renderProjects();
+      if (location.hash === '#open-source') $('#work').scrollIntoView();
       const fromHash = location.hash.startsWith('#project-') ? location.hash.slice(9) : null;
       const target = pendingOpen || fromHash;
       if (target) openProject(target, { push: !fromHash });
@@ -621,8 +738,8 @@
       grid.innerHTML = '<p class="fallback">Projects could not load. If you opened this file directly, serve the folder over HTTP (see README). The <a href="assets/Shashidhar_GJ_Resume.pdf">résumé PDF</a> has the full list.</p>';
     });
 
-  getJSON('data/resume.json')
-    .then(d => {
+  Promise.all([getJSON('data/resume.json'), projectsReady])
+    .then(([d]) => {
       renderExperience(d.experience || []);
       renderSkills(d.skills || []);
       renderEducation(d.education || [], d.certifications || []);

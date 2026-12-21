@@ -1,6 +1,20 @@
 {
   "experience": [
     {
+      "company": "Phygital Insights",
+      "period": "Jan 2027 – Present",
+      "start": "2027-01-01",
+      "roles": [
+        {
+          "title": "Consultant Data Scientist",
+          "period": "Jan 2027 – Present",
+          "start": "2027-01-01",
+          "current": true,
+          "bullets": []
+        }
+      ]
+    },
+    {
       "company": "Brainlabs Digital",
       "location": "Bangalore",
       "period": "Feb 2025 – Present",
@@ -14,7 +28,11 @@
             "Designed it as a plugin-style check registry on Cloud Run, one runner per check ID, so each new audit section ships without touching the core. Each check is wired to its data source: GA4 Admin and Data APIs, PageSpeed and CrUX APIs, headless Playwright crawls, and third-party crawl and backlink data.",
             "Kept verdicts deterministic: pass or fail comes from real configuration and crawl data, and a Gemini layer (LangChain) only writes findings and fixes, falling back to templated text if the model is unavailable. Results are written to BigQuery and served to the frontend.",
             "Own SEO Suite V2 and the Halcyon pipeline in production across 10+ client accounts. Trained the 40-person SEO team on the tools and turn their bug and quality reports into fixes in keyword generation and data integrations."
-          ]
+          ],
+          "projects": [
+            "audit-platform"
+          ],
+          "end": "2026-12-31"
         },
         {
           "title": "Senior Associate, Data Scientist",
@@ -27,6 +45,11 @@
             "Found and fixed an authentication flaw in the FastAPI admin middleware, which trusted an unverified user identity from the query string.",
             "Built core services for SEO Suite V2, a six-tool keyword and content platform on Next.js, FastAPI and Cloud Run.",
             "Built a RAG help assistant over the documentation for SEO Suite V2 and the team's other internal tools, using hybrid BM25 and FAISS retrieval, so SEO users can learn and run each tool without the data team. Evaluated it with RAGAS at 0.96 faithfulness and 0.88 answer relevancy."
+          ],
+          "projects": [
+            "halcyon",
+            "seo-suite",
+            "rag-assistant"
           ]
         },
         {
@@ -36,9 +59,15 @@
             "Built Bayesian marketing mix models with Google Meridian (MCMC) for a client engagement refreshed every six months, validating convergence with R-hat across channel, adstock and saturation parameters. The outputs set the client's channel spend recommendations.",
             "Developed a LangChain agentic chatbot that generates structured client reports from marketing data, replacing manual report assembly.",
             "Wrote BigQuery pipelines that merge and deduplicate versioned marketing datasets (resolving up to 60x duplicated URL rows), plus a Search Console API ingestion feeding a causal-impact analysis on ~1,500 target URLs."
+          ],
+          "projects": [
+            "mmm",
+            "report-chatbot",
+            "pipelines"
           ]
         }
-      ]
+      ],
+      "end": "2026-12-31"
     },
     {
       "company": "SlashMark",
@@ -69,7 +98,10 @@
         "Gemini",
         "OpenAI API",
         "Prompt engineering",
-        "LLM evaluation (RAGAS)"
+        "LLM evaluation (RAGAS, gold sets)",
+        "MCP servers",
+        "Guardrails (SQL, PII)",
+        "Groq / open-weight models"
       ]
     },
     {
@@ -86,6 +118,8 @@
         "Next.js",
         "Django",
         "Playwright",
+        "pytest",
+        "Streamlit",
         "Git"
       ]
     },
@@ -108,6 +142,8 @@
       "items": [
         "SQL",
         "BigQuery",
+        "DuckDB",
+        "pandas",
         "Pipeline design",
         "GA4 API",
         "Search Console API",

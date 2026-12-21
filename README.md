@@ -34,6 +34,8 @@ and no framework. Hosted free on GitHub Pages.
 1. Replace `assets/Shashidhar_GJ_Resume.pdf` (keep the file name so the buttons keep working).
 2. Update `data/resume.json`: jobs, role titles, dates, bullet points, skills and education.
    Numbers in experience bullets (207, ~12M, 0.96, 10+) are bolded automatically.
+   Each role can list `projects` (project ids) to show "Built in this role" links, and an optional
+   `short` title for the progression line under the company name (defaults to the text before the comma).
    Each skill group can set an optional `icon` (`spark`, `cloud`, `curve`, `db`) and `color`
    (any card palette name, see below) for its cell in the Stack grid.
 3. Update or add a project in `data/projects.json` if the new résumé has one.
@@ -53,10 +55,11 @@ required. See `data/projects.example.json` for a full entry.
 | `title` | Card and panel heading |
 | `tagline` | One sentence at the top of the project panel |
 | `org`, `period` | Shown in the card meta line. `Brainlabs Digital` is shortened to `Brainlabs` on cards |
-| `group` | `work` or `personal`. Drives the filter buttons |
+| `group` | `work` (the "At Brainlabs" view, large cards) or `personal` (the "Open source" view, compact repo cards). `shashidhargj.github.io/#open-source` opens the site on the open-source view |
+| `theme` | Open-source projects only: `agents`, `rag`, `guardrails`, `evals`, `data` or `fine-tuning`. Drives the theme chips; a chip only appears when a project uses it |
 | `status` | `live` (In production), `shipped` or `building` |
 | `color` | Card palette: `sage`, `sky`, `lilac`, `butter`, `graphite`, `terminal`, `rose`, `peach`, `teal` |
-| `cover` | Cover art: `checks`, `fanin`, `retrieval`, `tiles`, `tree`, `sql`, `posterior`, `chat`, `causal` |
+| `cover` | Cover art: `checks`, `fanin`, `retrieval`, `tiles`, `tree`, `sql`, `posterior`, `chat`, `causal`, or `repo` (draws the repo name; use it for open-source projects, since the others carry fixed titles) |
 | `highlights` | Three short `+` lines on the card |
 | `metrics` | `{ "value", "label", "short" }`. The first two go in the card chip (using `short` if given); all of them show in the panel |
 | `details` | Full sentences for the "How it works" list in the panel |

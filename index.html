@@ -37,7 +37,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=2026-12-02">
+<link rel="stylesheet" href="css/style.css?v=2026-12-21">
 
 <script type="application/ld+json">
 {
@@ -135,8 +135,10 @@
 
   <div class="wrap hero__inner">
     <a href="#experience" class="pill-link" data-reveal>
+      <!-- Swaps on 2027-01-01 (data-until / data-from, see js/main.js) -->
       <span class="badge badge--now">Now</span>
-      <span>Senior Specialist, Data Scientist<span class="pill-link__org"> at Brainlabs</span></span>
+      <span data-until="2027-01-01">Senior Specialist, Data Scientist<span class="pill-link__org"> at Brainlabs</span></span>
+      <span data-from="2027-01-01" hidden>Consultant Data Scientist<span class="pill-link__org"> at Phygital Insights</span></span>
       <svg class="i"><use href="#i-arrow"/></svg>
     </a>
 
@@ -145,7 +147,7 @@
     </h1>
 
     <p class="hero__lede" data-reveal>
-      I'm Shashidhar G J, a data scientist at Brainlabs in Bangalore. I build LLM pipelines,
+      I'm Shashidhar G J, <span data-until="2027-01-01">a data scientist at Brainlabs in Bangalore</span><span data-from="2027-01-01" hidden>a consultant data scientist at Phygital Insights, based in Bangalore</span>. I build LLM pipelines,
       RAG systems and agents on Google Cloud, then own them in production.
     </p>
 
@@ -248,11 +250,21 @@
         <p class="eyebrow">Selected work</p>
         <h2 class="h2">Things I've built and run</h2>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
-        <button type="button" data-filter="work" aria-pressed="false">At Brainlabs <span data-count="work"></span></button>
-        <button type="button" data-filter="personal" aria-pressed="false">Personal <span data-count="personal"></span></button>
+      <div class="switch" id="filters" role="group" aria-label="Show projects" data-view="work">
+        <span class="switch__thumb" aria-hidden="true"></span>
+        <button type="button" data-filter="work" aria-pressed="true">
+          <span class="switch__label">At Brainlabs</span><span class="switch__n" data-count="work"></span>
+        </button>
+        <button type="button" data-filter="personal" aria-pressed="false">
+          <span class="switch__label">Open source</span><span class="switch__n" data-count="personal"></span>
+        </button>
       </div>
+    </div>
+
+    <div class="viewbar">
+      <p class="viewbar__note" data-note="work">Production systems I built at Brainlabs Digital. The code is private, so each panel explains how it works.</p>
+      <p class="viewbar__note" data-note="personal" hidden>MIT-licensed side projects, each with tests and CI. <a href="https://github.com/ShashidharGJ" target="_blank" rel="noopener">All repos on GitHub</a></p>
+      <div class="themes" id="themes" role="group" aria-label="Filter open-source projects by theme" hidden></div>
     </div>
 
     <div class="grid" id="work-grid" aria-live="polite"></div>
@@ -268,7 +280,7 @@
 
     <p class="about" data-reveal>
       For about two years I've built and run LLM pipelines, RAG systems and backend services on Google Cloud.
-      Most of it is for Brainlabs' SEO team, at a scale where one run covers 400,000 pages, so cost and
+      Most of it <span data-until="2027-01-01">is</span><span data-from="2027-01-01" hidden>was</span> for Brainlabs' SEO team, at a scale where one run covers 400,000 pages, so cost and
       rate limits get designed in from the start. Before that I built Bayesian marketing mix models that set
       a client's channel spend.
     </p>
@@ -373,6 +385,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=2026-12-02" defer></script>
+<script src="js/main.js?v=2026-12-21" defer></script>
 </body>
 </html>

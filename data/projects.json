@@ -44,7 +44,8 @@
       "LangChain",
       "BigQuery"
     ],
-    "featured": true
+    "featured": true,
+    "end": "2026-12-31"
   },
   {
     "id": "halcyon",
@@ -95,7 +96,8 @@
       "Python",
       "BigQuery"
     ],
-    "featured": true
+    "featured": true,
+    "end": "2026-12-31"
   },
   {
     "id": "rag-assistant",
@@ -177,76 +179,8 @@
       "Cloud Run",
       "Python",
       "REST APIs"
-    ]
-  },
-  {
-    "id": "diagnosis-agent",
-    "title": "Website diagnosis agent",
-    "tagline": "Give it a URL and a symptom, and it comes back with a root cause, a fix and the evidence it used.",
-    "org": "Personal project",
-    "period": "In progress",
-    "group": "personal",
-    "status": "building",
-    "color": "graphite",
-    "cover": "tree",
-    "highlights": [
-      "Supervisor routes to three specialist agents",
-      "PageSpeed, CrUX, robots, sitemap, schema",
-      "Eval set of pages with planted faults"
     ],
-    "metrics": [
-      {
-        "value": "3",
-        "label": "specialist agents"
-      }
-    ],
-    "details": [
-      "A multi-agent system that takes a URL and a symptom, such as a traffic drop, a page not being indexed or a slow mobile load, and investigates it.",
-      "A supervisor routes to performance, indexing and structured-data agents. They call the PageSpeed and CrUX APIs, run robots.txt and sitemap checks, render pages with Playwright and parse schema, then return a root cause and fix with the evidence used.",
-      "Building an eval set of test pages with planted faults to score diagnosis accuracy, tool calls per run and cost per run, with every eval run logged to BigQuery."
-    ],
-    "stack": [
-      "LangGraph",
-      "Gemini",
-      "FastAPI",
-      "Cloud Run",
-      "Playwright",
-      "BigQuery"
-    ]
-  },
-  {
-    "id": "analyst-agent",
-    "title": "BigQuery data-analyst agent",
-    "tagline": "Answers plain-English business questions over a BigQuery warehouse, with a chart and a cost cap.",
-    "org": "Personal project",
-    "period": "In progress",
-    "group": "personal",
-    "status": "building",
-    "color": "terminal",
-    "cover": "sql",
-    "highlights": [
-      "Reads the schema and writes the SQL",
-      "Dry-runs every query against a cost cap",
-      "Fixes its own errors before answering"
-    ],
-    "metrics": [
-      {
-        "value": "50",
-        "label": "question gold set"
-      }
-    ],
-    "details": [
-      "The agent reads the schema, writes SQL, dry-runs it against a bytes-scanned cost cap, executes it, inspects the result and corrects its own errors. It returns an answer with a chart.",
-      "Guardrails are read-only access and the dry-run cost cap.",
-      "Building a 50-question gold set with reference SQL on the public thelook_ecommerce dataset to score execution accuracy, retry rate and cost per question."
-    ],
-    "stack": [
-      "LangGraph",
-      "Gemini",
-      "BigQuery",
-      "FastAPI",
-      "Cloud Run"
-    ]
+    "end": "2026-12-31"
   },
   {
     "id": "mmm",
@@ -347,5 +281,340 @@
       "Causal impact",
       "Python"
     ]
+  },
+  {
+    "id": "bigquery-agent",
+    "title": "bigquery-agent",
+    "tagline": "Ask a business question in plain English and get an answer with a chart, from SQL that was checked, dry-run against a cost cap and fixed by the agent itself.",
+    "org": "Open source",
+    "period": "Oct 2026",
+    "group": "personal",
+    "theme": "agents",
+    "status": "shipped",
+    "color": "terminal",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "50",
+        "label": "gold questions with reference SQL",
+        "short": "gold questions"
+      },
+      {
+        "value": "3",
+        "label": "guardrail layers before a query runs",
+        "short": "guardrail layers"
+      }
+    ],
+    "details": [
+      "A tool-calling agent on Groq (openai/gpt-oss-120b) reads the thelook_ecommerce schema, writes BigQuery SQL, dry-runs it, runs it and inspects the result, retrying with the error message when a query fails.",
+      "Every query passes a sqlglot guard (one read-only statement, allowlisted dataset, no system tables), then a dry run that refuses anything over a 1 GB scan, then runs with maximum_bytes_billed set.",
+      "A 50-question gold set with reference SQL scores execution accuracy, retry rate and cost per question, comparing a single-shot baseline with the full agent. A Streamlit demo mode adds daily and per-session limits."
+    ],
+    "stack": [
+      "Python",
+      "Groq",
+      "OpenAI SDK tool calling",
+      "sqlglot",
+      "BigQuery",
+      "Streamlit",
+      "Altair",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/bigquery-agent"
+  },
+  {
+    "id": "sqlgate-mcp",
+    "title": "sqlgate-mcp",
+    "tagline": "An MCP server that gives Claude, Cursor or any MCP client read-only SQL access to a database, with every query checked before it runs.",
+    "org": "Open source",
+    "period": "Dec 2026",
+    "group": "personal",
+    "theme": "agents",
+    "status": "shipped",
+    "color": "lilac",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "149",
+        "label": "tests, including real Postgres",
+        "short": "tests"
+      },
+      {
+        "value": "3",
+        "label": "safety layers per query",
+        "short": "safety layers"
+      }
+    ],
+    "details": [
+      "Tools for listing and describing tables, sampling rows, checking SQL and running queries, written for the model, with errors that name the rule that fired so the model can fix its query.",
+      "Layer one is sqlgate's static check. Layer two runs the query read-only for each backend: a read-only SQLite connection with an authorizer, a read-only Postgres transaction with a statement timeout, read-only DuckDB. Layer three is a read-only database user.",
+      "Testing found real escapes, such as SQLite ATTACH and VACUUM INTO writing files and COMMIT; DELETE ending a Postgres read-only transaction, and the server closes them. It works with any SQLAlchemy URL."
+    ],
+    "stack": [
+      "Python",
+      "MCP SDK",
+      "SQLAlchemy",
+      "sqlgate",
+      "SQLite",
+      "Postgres",
+      "DuckDB",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/sqlgate-mcp"
+  },
+  {
+    "id": "maskpii",
+    "title": "maskpii",
+    "tagline": "Reversible PII masking for LLM prompts: emails, phones, cards, Aadhaar, PAN, GSTIN and API keys become placeholders before the prompt leaves your server, and come back in the answer.",
+    "org": "Open source",
+    "period": "Aug 2026",
+    "group": "personal",
+    "theme": "guardrails",
+    "status": "shipped",
+    "color": "rose",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "266",
+        "label": "tests",
+        "short": "tests"
+      },
+      {
+        "value": "0",
+        "label": "runtime dependencies",
+        "short": "dependencies"
+      }
+    ],
+    "details": [
+      "Detectors pair a pattern with a checksum where one exists (Luhn for cards, Verhoeff for Aadhaar, mod-97 for IBAN, the GSTIN check digit), so look-alike numbers are left alone.",
+      "A session keeps the same placeholder for the same value across chat turns, and a streaming unmasker restores values even when a placeholder is split across chunks.",
+      "A CLI scans files and logs for PII and secrets and can fail a CI job. Names and addresses are out of scope because it uses no NER model, and the README says so."
+    ],
+    "stack": [
+      "Python (stdlib only)",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/ShashidharGJ/maskpii"
+  },
+  {
+    "id": "goldcheck",
+    "title": "goldcheck",
+    "tagline": "Regression tests for LLM apps: write a gold set in YAML, get accuracy, cost and latency, and fail the pull request when a prompt or model change makes things worse.",
+    "org": "Open source",
+    "period": "Sep 2026",
+    "group": "personal",
+    "theme": "evals",
+    "status": "shipped",
+    "color": "butter",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "180",
+        "label": "tests",
+        "short": "tests"
+      },
+      {
+        "value": "11",
+        "label": "built-in scorers, including an LLM judge",
+        "short": "scorers"
+      }
+    ],
+    "details": [
+      "Runs any Python function over a YAML or JSONL gold set with threads, timeouts and retries, and resumes interrupted runs.",
+      "Reports accuracy overall and by tag, p50/p95 latency and cost. compare lists regressions and fixes between two runs and exits non-zero when accuracy drops or a critical case breaks.",
+      "Ships a GitHub Actions recipe that runs the base branch and the pull request and gates on the difference."
+    ],
+    "stack": [
+      "Python",
+      "PyYAML",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/ShashidharGJ/goldcheck"
+  },
+  {
+    "id": "cloudrun-rag",
+    "title": "cloudrun-rag",
+    "tagline": "A production-shaped RAG template: hybrid retrieval, answers with checked citations, refusals when the documents don't cover the question, a retrieval eval and a one-command Cloud Run deploy.",
+    "org": "Open source",
+    "period": "Feb 2026",
+    "group": "personal",
+    "theme": "rag",
+    "status": "shipped",
+    "color": "sky",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "1.00",
+        "label": "hybrid recall@5 on the sample eval (BM25 alone: 0.925)",
+        "short": "hybrid recall@5"
+      },
+      {
+        "value": "71",
+        "label": "tests",
+        "short": "tests"
+      }
+    ],
+    "details": [
+      "BM25 and bge-small embeddings (fastembed, CPU) fused with reciprocal rank fusion. The index is built ahead of time and baked into the container.",
+      "Answers must cite numbered sources: invented citation numbers are dropped and uncited answers become refusals. Off-topic questions are refused before any LLM call.",
+      "FastAPI with an API key and a rate limit, a non-root Docker image, and a deploy script for Cloud Run with the LLM key in Secret Manager."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "fastembed",
+      "BM25",
+      "Docker",
+      "Cloud Run",
+      "Groq",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/cloudrun-rag"
+  },
+  {
+    "id": "sqlgate",
+    "title": "sqlgate",
+    "tagline": "LLM-generated SQL is untrusted input. One call gives you a read-only check, a table allowlist, a dangerous-function block and a row limit, for any dialect sqlglot parses.",
+    "org": "Open source",
+    "period": "Nov 2026",
+    "group": "personal",
+    "theme": "guardrails",
+    "status": "shipped",
+    "color": "sage",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "57",
+        "label": "tests",
+        "short": "tests"
+      },
+      {
+        "value": "13",
+        "label": "dialects with dangerous-function deny lists",
+        "short": "dialects"
+      }
+    ],
+    "details": [
+      "Parses SQL with sqlglot and rejects anything that is not a single read-only statement, touches a table outside the allowlist, reads system catalogs or calls a dangerous function for that dialect, such as pg_sleep, dblink, LOAD_EXTENSION or read_csv.",
+      "enforce_limit adds a LIMIT or lowers a larger one, and an optional BigQuery helper caps bytes scanned with a dry run.",
+      "Extracted from the guard in bigquery-agent, and used by sqlgate-mcp."
+    ],
+    "stack": [
+      "Python",
+      "sqlglot",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/ShashidharGJ/sqlgate"
+  },
+  {
+    "id": "llm-replay",
+    "title": "llm-replay",
+    "tagline": "Record real LLM API responses once and replay them in tests, so CI is fast, free and needs no API keys.",
+    "org": "Open source",
+    "period": "Jun 2026",
+    "group": "personal",
+    "theme": "evals",
+    "status": "shipped",
+    "color": "peach",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "76",
+        "label": "tests",
+        "short": "tests"
+      },
+      {
+        "value": "4",
+        "label": "SDKs checked: openai, anthropic, groq, mistralai",
+        "short": "SDKs checked"
+      }
+    ],
+    "details": [
+      "Patches the httpx and httpx2 transports, so any SDK built on them is recorded. Requests are matched on method, host, path and a normalised JSON body.",
+      "Streaming responses are stored as raw SSE chunks and replayed as real streams. Secret headers are never written, and a cassette that still looks like it holds a key is refused.",
+      "A pytest plugin with once, replay, record and off modes, and an end-of-run summary of the tokens and API time it saved."
+    ],
+    "stack": [
+      "Python",
+      "httpx",
+      "pytest plugin",
+      "OpenAI SDK"
+    ],
+    "repo": "https://github.com/ShashidharGJ/llm-replay"
+  },
+  {
+    "id": "whydrop",
+    "title": "whydrop",
+    "tagline": "Your KPI moved. whydrop finds the segments that drove it and splits ratio metrics into rate and mix effects that add up exactly.",
+    "org": "Open source",
+    "period": "Apr 2026",
+    "group": "personal",
+    "theme": "data",
+    "status": "shipped",
+    "color": "teal",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "97%",
+        "label": "of the demo revenue drop explained by 4 segments",
+        "short": "explained by 4 segments"
+      },
+      {
+        "value": "94",
+        "label": "tests",
+        "short": "tests"
+      }
+    ],
+    "details": [
+      "Searches single dimensions and pairs with a greedy, non-overlapping selection, so a cause hidden in a combination, such as Android users in India, is found.",
+      "For ratio metrics like conversion rate, a shift-share decomposition separates segments whose own rate changed from traffic that moved to lower-converting segments, and the parts sum to the total change.",
+      "Noise checks flag segments that could be chance, and an optional LLM write-up only ever receives the computed numbers."
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/whydrop"
+  },
+  {
+    "id": "diagnosis-agent",
+    "title": "Website diagnosis agent",
+    "tagline": "Give it a URL and a symptom, and it comes back with a root cause, a fix and the evidence it used.",
+    "org": "Personal project",
+    "period": "In progress",
+    "group": "personal",
+    "status": "building",
+    "color": "graphite",
+    "cover": "tree",
+    "highlights": [
+      "Supervisor routes to three specialist agents",
+      "PageSpeed, CrUX, robots, sitemap, schema",
+      "Eval set of pages with planted faults"
+    ],
+    "metrics": [
+      {
+        "value": "3",
+        "label": "specialist agents"
+      }
+    ],
+    "details": [
+      "A multi-agent system that takes a URL and a symptom, such as a traffic drop, a page not being indexed or a slow mobile load, and investigates it.",
+      "A supervisor routes to performance, indexing and structured-data agents. They call the PageSpeed and CrUX APIs, run robots.txt and sitemap checks, render pages with Playwright and parse schema, then return a root cause and fix with the evidence used.",
+      "Building an eval set of test pages with planted faults to score diagnosis accuracy, tool calls per run and cost per run, with every eval run logged to BigQuery."
+    ],
+    "stack": [
+      "LangGraph",
+      "Gemini",
+      "FastAPI",
+      "Cloud Run",
+      "Playwright",
+      "BigQuery"
+    ],
+    "theme": "agents"
   }
 ]
