@@ -323,6 +323,45 @@
     "repo": "https://github.com/ShashidharGJ/bigquery-agent"
   },
   {
+    "id": "data-onramp",
+    "title": "data-onramp",
+    "tagline": "Onboard a customer's messy CSV and Excel exports onto your schema: profile, propose a mapping as reviewable YAML, get a human sign-off, then load clean rows and quarantine the rest.",
+    "org": "Open source",
+    "period": "Jul 2026",
+    "group": "personal",
+    "theme": "data",
+    "status": "shipped",
+    "color": "peach",
+    "cover": "repo",
+    "metrics": [
+      {
+        "value": "0.99",
+        "label": "mapping F1 across 12 messy synthetic datasets, no LLM needed",
+        "short": "mapping F1"
+      },
+      {
+        "value": "0",
+        "label": "silently wrong cells from the heuristic mapper: anything uncertain is flagged or quarantined",
+        "short": "silent errors"
+      }
+    ],
+    "details": [
+      "Profiles each column, infers semantic types and proposes a mapping onto your target schema as YAML: the source column, cleaning steps, a confidence and a reason for every field, with REVIEW flags on guesses.",
+      "Sign-off is enforced: approve stores a content hash, and apply refuses a mapping that is unapproved or changed since. Bad rows go to a quarantine table with every reason and the original record.",
+      "An optional LLM pass sees masked samples only. It lifted cell accuracy from 84.6% to 97.1% on the benchmark, but one confident guess added 156 silently wrong cells, which is why the human review step stays."
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "DuckDB",
+      "rapidfuzz",
+      "PyYAML",
+      "Groq",
+      "pytest"
+    ],
+    "repo": "https://github.com/ShashidharGJ/data-onramp"
+  },
+  {
     "id": "rag-arena",
     "title": "rag-arena",
     "tagline": "A dozen RAG techniques behind one interface and one honest leaderboard: which retrieval and generation strategies actually help on multi-hop questions, what they cost, and when to use each.",
